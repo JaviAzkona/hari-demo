@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>HARI – Homenaje Activo · prototipo v2 con pagos simulados (datos ficticios)</title>
+<style>
+/* Estilo de HARI v14 / experimental/hari-4: crema, índigo, menta, Lexend, fichas ilustradas, rayitas y hilo punteado */
+:root{--bg:#FFF8EC;--surface:#FFFFFF;--ink:#20206E;--blue:#1A1AA6;--deep:#2A0F80;--muted:#5C5A8C;--line:#E8DFCF;--mint:#58E3B6;--mint-soft:#D5FCE5;--pink:#F0379B;--rose:#F77A93;--peach:#FFE3D4;--butter:#FDF0C8;--lilac:#E8E0FF;--ok:#1E7A55;--ok-soft:#DDF6EA;--warn:#8A5A00;--warn-soft:#FFF1CF;--bad:#A3244B;--bad-soft:#FDE1EA;--radius:22px;--font:"Lexend","Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--font)}
+a{color:var(--blue)}
+img{max-width:100%}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.5rem 1rem;z-index:20}
+.skip:focus{left:.5rem}
+.wrap{max-width:1080px;margin:0 auto;padding-left:18px;padding-right:18px}
+/* Cabecera */
+header.top{background:var(--bg);position:sticky;top:0;z-index:6}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:8px}
+.brand{display:inline-flex;text-decoration:none;color:var(--blue)}
+.brand-text{display:inline-grid;line-height:1}
+.brand-top{display:flex;align-items:center;gap:3px}
+.brand-name{font-size:1.95rem;font-weight:800;letter-spacing:.01em}
+.brand-logo{width:58px;height:38px;flex:none}
+.brand-sub{display:block;font-size:.855rem;font-weight:700;margin-top:3px;letter-spacing:.017em;white-space:nowrap}
+nav.main{display:flex;gap:4px}
+nav.main a{display:flex;align-items:center;gap:6px;text-decoration:none;padding:10px 14px;border-radius:999px;color:var(--muted);font-weight:600;font-size:.95rem;min-height:44px}
+nav.main a svg{width:20px;height:20px;flex:none}
+nav.main a[aria-current=page]{background:var(--mint-soft);color:var(--blue)}
+nav.main a[aria-current=page] svg{color:var(--pink)}
+main{padding-top:6px;padding-bottom:96px}
+main:focus{outline:none}
+h1{font-weight:800;font-size:clamp(1.65rem,5.6vw,2.6rem);line-height:1.08;letter-spacing:-.03em;color:var(--blue);margin:.4rem 0 .7rem}
+h1[tabindex="-1"]:focus{outline:none}
+h2{font-weight:800;font-size:1.22rem;line-height:1.2;letter-spacing:-.015em;margin:.2rem 0 .5rem;color:var(--ink)}
+p{max-width:64ch;margin:.4rem 0}
+.u-name{position:relative;display:inline;color:var(--blue);padding-bottom:.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'%3E%3Cpath d='M3 6 Q 60 0 116 5' fill='none' stroke='%23F0379B' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M7 13 Q 62 8 119 11' fill='none' stroke='%2358E3B6' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left bottom/100% .3em}
+.why{font-weight:600;color:var(--ink);font-size:1.02rem}
+.hint{font-size:.9rem;color:var(--muted)}
+/* Botones */
+button,.btn,select,input,textarea{font:inherit;color:inherit}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:.5rem 1.1rem;border:2px solid var(--deep);border-radius:16px;background:#fff;color:var(--deep);font-weight:700;cursor:pointer;text-decoration:none;text-align:center;line-height:1.2}
+.btn.primary,button.primary{background:var(--deep);color:#fff;box-shadow:0 4px 0 var(--rose)}
+.btn.primary:active,button.primary:active{transform:translateY(2px);box-shadow:0 2px 0 var(--rose)}
+button.link{border:0;background:none;padding:.2rem 0;min-height:44px;text-decoration:underline;color:var(--blue);font-weight:600}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+input[type=text],input[type=email],input[type=number],select,textarea{min-height:46px;padding:.55rem .75rem;border:2px solid #CFC6E8;border-radius:14px;background:#fff;max-width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+label.blk{display:block;margin:.7rem 0}
+label.blk>span{display:block;font-weight:700;margin-bottom:.25rem}
+.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.7rem 0}
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.4rem 0}
+.tag{display:inline-flex;align-items:center;border-radius:999px;padding:3px 11px;font-size:.84rem;font-weight:700;border:2px solid currentColor;background:#fff}
+.tag.free{color:var(--ok)}.tag.money{color:var(--deep)}.tag.place{color:var(--muted)}.tag.soft{color:#8a5a00}
+/* Superficies */
+.card{background:var(--surface);border-radius:var(--radius);padding:18px;margin:.8rem 0;box-shadow:0 1px 2px rgba(32,32,110,.05),0 8px 24px rgba(32,32,110,.07)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.grid>.card{margin:0}
+.note{border-radius:16px;padding:.7rem .9rem;background:#fff;margin:.7rem 0;border:2px solid var(--line)}
+.note.ok{background:var(--ok-soft);border-color:#a9e7c9}.note.warn{background:var(--warn-soft);border-color:#f3d68a}.note.bad{background:var(--bad-soft);border-color:#f3b3c7}
+.state{display:inline-block;border-radius:999px;padding:3px 11px;font-weight:700;font-size:.85rem;background:var(--warn-soft);color:var(--warn)}
+.state.ok{background:var(--ok-soft);color:var(--ok)}.state.bad{background:var(--bad-soft);color:var(--bad)}.state.none{background:#eee;color:#555}
+details{margin:.7rem 0;background:#fff;border-radius:16px;padding:0 14px;border:2px solid var(--line)}
+details[open]{padding-bottom:10px}
+summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:700;color:var(--ink)}
+/* Rayitas e hilo */
+.rays{position:absolute;pointer-events:none;width:46px;height:40px}
+.thread{height:14px;margin:10px 0;background:radial-gradient(circle,var(--blue) 1.8px,transparent 2px) 0 50%/11px 11px repeat-x;opacity:.45;position:relative}
+.thread:after{content:"";position:absolute;right:-2px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--rose)}
+/* Portada */
+.hero-x{padding:6px 0 4px}
+.hero-x h1{font-size:clamp(1.8rem,7vw,3rem)}
+/* Fichas ilustradas (referencia aprobada 30 nov) */
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:stretch;margin-top:10px}
+.ficha-c{container-type:inline-size}
+.ficha{--fi:#22106E;position:relative;display:flex;flex-direction:column;align-items:center;height:100%;border-radius:12cqi;overflow:hidden;text-decoration:none;color:var(--fi);text-align:center;isolation:isolate}
+.ficha.f-uno{background:#D5FCE5}.ficha.f-mia{background:#FDF0C8}
+.ficha .f-art{display:block;width:100%;height:auto;aspect-ratio:722/447}
+.ficha.f-mia .f-art{aspect-ratio:723/538}
+.ficha .f-txt{display:flex;flex-direction:column;align-items:center;flex:1;width:100%;padding:0 5cqi 7.4cqi}
+.ficha .f-btn-gap{flex:1;min-height:6cqi}
+.ficha h2{font-weight:900;color:var(--fi);margin:0;line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.f-uno h2{font-size:26.5cqi;line-height:.8;margin-top:.4cqi;display:flex;align-items:baseline;gap:3.4cqi;letter-spacing:-.06em}
+.f-uno h2 .a{font-size:.5em}
+.f-mia h2{font-size:14.6cqi;line-height:.9;margin-top:.6cqi;letter-spacing:-.05em}
+.ficha .f-und{display:block;height:1.55cqi;border-radius:2cqi;margin-top:3.6cqi}
+.f-uno .f-und{width:37cqi;margin-top:3cqi;background:#F57F9A;transform:rotate(-.6deg)}
+.f-mia .f-und{width:40cqi;margin-top:1.6cqi;margin-left:8cqi;background:none;border-bottom:1.5cqi solid #F59A17;height:2.6cqi;border-radius:0 0 50% 50%}
+.ficha .f-sub{font-weight:800;color:var(--fi);margin:2.6cqi 0 0;line-height:1.12;letter-spacing:-.02em}
+.f-uno .f-sub{font-size:8.2cqi;max-width:13ch;line-height:1.05}
+.f-mia .f-sub{font-size:6.9cqi}
+.ficha .f-btn{display:flex;align-items:center;justify-content:center;gap:4cqi;width:80cqi;min-height:46px;height:11.4cqi;border-radius:6cqi;background:#2A0F80;color:#fff;font-weight:600;font-size:5.6cqi;box-shadow:0 1.7cqi 0 #F77A93}
+.ficha .f-btn svg{width:6.2cqi;height:6.2cqi;flex:none}
+.ficha:focus-visible{outline:4px solid #2A0F80;outline-offset:4px}
+/* Fichas compactas en móvil: las dos caben a 320 px */
+@media (max-width:600px){
+ .fichas{gap:10px}
+ .ficha{flex-direction:row;align-items:center;border-radius:7cqi;text-align:left}
+ .ficha .f-art,.ficha.f-mia .f-art{width:36%;aspect-ratio:1/1;object-fit:cover;flex:none}
+ .ficha .f-txt{align-items:flex-start;padding:3cqi 4cqi 4cqi 3cqi}
+ .f-uno h2{font-size:12cqi;gap:1.6cqi}.f-mia h2{font-size:9cqi}
+ .f-uno .f-und{width:18cqi;margin-top:1.4cqi;height:1cqi}.f-mia .f-und{width:20cqi;margin-left:2cqi;margin-top:.6cqi;border-bottom-width:.9cqi;height:1.6cqi}
+ .ficha .f-sub{font-size:4.8cqi;margin-top:1.6cqi;max-width:none}
+ .ficha .f-btn-gap{min-height:2.4cqi;flex:none}
+ .ficha .f-btn{width:auto;height:auto;padding:0 4cqi;font-size:4.4cqi;gap:2cqi;border-radius:4cqi;box-shadow:0 1cqi 0 #F77A93}
+ .ficha .f-btn svg{width:4.4cqi;height:4.4cqi}
+}
+/* Tarjeta de animal (1 a 1, gesto, ficha) */
+.av{width:132px;height:132px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px var(--mint);background:var(--mint-soft);display:block}
+.av.sm{width:64px;height:64px;box-shadow:0 0 0 3px var(--mint)}
+.av.ph{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:2.6rem;color:var(--blue)}
+.av.sm.ph{font-size:1.4rem}
+.one-card{position:relative;background:#fff;border:3px solid var(--mint);border-radius:28px;padding:22px 18px;display:grid;gap:10px;justify-items:center;text-align:center;margin:.6rem 0}
+.one-card .rays{right:18px;top:14px}
+.one-card h2{font-size:clamp(1.7rem,6vw,2.3rem);color:var(--blue);margin:2px 0 0}
+.one-card .need{font-weight:800;font-size:1.12rem;color:var(--ink);margin:0}
+.one-card .lead{font-weight:600;margin:0}
+.one-card .lead em{font-style:normal;color:var(--pink)}
+.one-card .btn{min-width:60%}
+/* Gesto del día (U) */
+.gestos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.gesto{position:relative;display:flex;gap:14px;align-items:center;background:#fff;border-radius:22px;padding:14px;border:3px solid var(--mint);text-decoration:none;color:var(--ink)}
+.gesto.money{border-color:#CFC6E8}
+.gesto .g-txt{display:grid;gap:4px}
+.gesto strong{font-size:1.05rem;line-height:1.2}
+.gesto .go{font-weight:700;color:var(--blue);text-decoration:underline}
+/* Catálogo rápido (A mi manera) */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.filters a{flex:none;border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none;border:2px solid var(--deep);color:var(--deep);background:#fff}
+.filters a[aria-current=true]{background:var(--deep);color:#fff}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:12px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(32,32,110,.05),0 6px 16px rgba(32,32,110,.06)}
+.item .t{font-weight:800;line-height:1.2}
+.item .s{font-size:.85rem;color:var(--muted)}
+.item .arrow{width:26px;height:26px;color:var(--blue)}
+/* Ficha de necesidad */
+.need-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;position:relative}
+.need-head .rays{left:110px;top:-6px}
+.next{background:var(--mint-soft);border-radius:20px;padding:14px 16px;margin:.9rem 0}
+.next strong{display:block;font-size:1.05rem}
+/* Barra de estado */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.6rem 0 .2rem;list-style:none;padding:0}
+.steps li{font-size:.78rem;font-weight:700;color:var(--muted)}
+.steps li:before{content:"";display:block;height:8px;border-radius:8px;background:#E3DCCF;margin-bottom:5px}
+.steps li.on{color:var(--ink)}.steps li.on:before{background:var(--blue)}
+.steps li.bad:before{background:var(--bad)}
+/* Tarjeta de recuerdo (estilo tarjeta HARI) */
+.memory{position:relative;background:#fff;border:4px solid var(--mint);border-radius:26px;padding:18px;overflow:hidden;margin:.6rem 0}
+.memory .m-top{display:flex;justify-content:space-between;align-items:center}
+.memory .m-logo{display:inline-flex;align-items:center;gap:2px;color:var(--blue);font-weight:800;font-size:1.1rem}
+.memory .m-logo svg{width:34px;height:22px}
+.memory .m-label{display:inline-block;background:var(--mint);color:var(--blue);font-weight:800;padding:4px 12px;border-radius:6px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--pink);margin:12px 0 6px}
+.memory .head{font-weight:800;font-size:clamp(1.45rem,5.2vw,2rem);line-height:1.08;letter-spacing:-.02em;color:var(--blue);margin:.2rem 0 .4rem}
+.memory .body{font-weight:500}
+.memory .pair{display:grid;grid-template-columns:1fr;gap:12px;margin-top:6px}
+.memory .m-photo{position:relative;border-radius:20px;overflow:hidden;border:4px solid var(--mint);aspect-ratio:4/3;background:var(--mint-soft)}
+.memory .m-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.memory .m-badge{position:absolute;left:8px;top:8px;background:var(--deep);color:#fff;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px}
+.memory .m-tag{position:absolute;right:10px;bottom:10px;background:var(--rose);color:#fff;font-weight:800;padding:2px 10px;border-radius:6px;transform:rotate(-4deg)}
+.memory .m-big{font-weight:900;font-size:clamp(3.2rem,16vw,5rem);line-height:.9;letter-spacing:-.05em;color:var(--blue);margin:.2rem 0}
+.memory.gesto-m{border-color:#CFC6E8}
+.memory .rays{right:16px;top:12px}
+@media (min-width:700px){.memory .pair.with-photo{grid-template-columns:1.1fr .9fr;align-items:center}}
+/* Elegir seguimiento */
+.choice{display:block;border:2px solid #CFC6E8;border-radius:18px;padding:.8rem .9rem;margin:.55rem 0;background:#fff;cursor:pointer;font-weight:700}
+.choice:has(input:checked){border-color:var(--blue);background:#F4F2FF}
+.choice input{margin-right:.55rem;transform:scale(1.25);accent-color:var(--blue)}
+.choice small{display:block;font-weight:400;color:var(--muted);margin:.2rem 0 0 1.85rem}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+fieldset.card{padding:15px;margin:.8rem 0}
+legend{padding:0}
+.ref{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:1.25rem;letter-spacing:.04em;background:#F4F2FF;border-radius:10px;padding:2px 10px;color:var(--blue)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff;border-radius:14px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:#F4F2FF}
+/* Superficies operativas: protectora y coordinación */
+body.ops{background:#F3F2F8}
+body.ops header.top{background:#F3F2F8}
+.ops-bar{background:var(--deep);color:#fff;border-radius:18px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:.4rem 0 1rem}
+.ops-bar h1{color:#fff;margin:0;font-size:1.35rem}
+.ops-bar a{color:#fff}
+.ops-grid{display:grid;gap:14px}
+@media (min-width:900px){.ops-grid{grid-template-columns:minmax(320px,1fr) minmax(360px,1.2fr);align-items:start}.ops-side{position:sticky;top:90px}}
+.q{background:#fff;border-radius:16px;padding:12px 14px;border-left:6px solid var(--mint);margin:0 0 10px}
+.q.warn{border-left-color:#F3C04A}.q.bad{border-left-color:var(--bad)}
+.q h3{margin:0 0 4px;font-size:1.02rem}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.kpi div{background:#fff;border-radius:14px;padding:10px 12px}
+.kpi b{display:block;font-size:1.6rem;color:var(--blue)}
+/* Panel de prototipo plegable */
+#proto-toggle{position:fixed;right:12px;bottom:12px;z-index:10;background:#fff;border:2px dashed var(--deep);border-radius:999px;min-height:44px;padding:.4rem .9rem;font-weight:700;box-shadow:0 4px 14px rgba(32,32,110,.15)}
+#proto{position:fixed;right:12px;bottom:66px;z-index:10;width:min(360px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#fff;border:2px dashed var(--deep);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(32,32,110,.2);font-size:.9rem}
+#proto[hidden]{display:none}
+#proto .row{margin:.45rem 0}
+#proto .btn,#proto button,#proto select{min-height:40px;font-size:.88rem;padding:.3rem .7rem}
+@media (max-width:600px){
+ header.top .wrap{flex-direction:column;align-items:stretch;gap:4px}
+ .brand{align-self:flex-start}.brand-name{font-size:1.55rem}.brand-logo{width:46px;height:30px}.brand-sub{font-size:.72rem}
+ nav.main{width:100%;justify-content:space-around;border-top:1.5px solid var(--line);padding-top:2px}
+ nav.main a{flex-direction:column;gap:1px;padding:4px 4px;font-size:.72rem;flex:1;justify-content:center;min-height:48px;border-radius:12px}
+ nav.main a[aria-current=page]{background:none}
+ .card{padding:15px}
+}
+@media (max-width:360px){.hero-x h1{font-size:1.6rem}.why{font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{header.top,#proto,#proto-toggle,.noprint{display:none!important}body{background:#fff}}
+
+/* Pagos integrados (7-12-2026) */
+.demo-cinta{margin:0 0 70px;max-width:none;text-align:center;font-size:.8rem;font-weight:600;color:var(--deep);background:var(--butter);padding:4px 10px}
+.importe{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin:.8rem 0}
+.imp-total{font-size:2rem;font-weight:800;color:var(--blue);margin:0;letter-spacing:-.02em}
+.porque summary{color:var(--blue)}
+.desglose{margin:.6rem 0;display:grid;gap:4px;max-width:30rem}
+.desglose div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:4px 0}
+.desglose dt{margin:0}.desglose dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.desglose .tot{border-bottom:0;font-weight:800;color:var(--blue)}
+.total-live{background:var(--mint-soft);border-radius:14px;padding:8px 12px}
+.sim-banner{display:inline-block;margin:.2rem 0 .4rem;background:var(--butter);border:2px dashed var(--warn);color:var(--warn);font-weight:700;font-size:.85rem;border-radius:999px;padding:4px 12px}
+.resumen .desglose{max-width:none}
+.wallets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wallet{min-height:48px;border-radius:14px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:700 .95rem var(--font);cursor:pointer}
+.wallet:focus-visible,#pay-form input:focus-visible,#pay-form select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.or{text-align:center;color:var(--muted);font-weight:600;margin:.8rem auto}
+#pay-form input,#pay-form select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:.4rem .7rem;font:inherit;background:#fff;color:var(--ink)}
+#pay-form .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset.sim{border:2px dashed var(--warn);border-radius:14px;margin:.8rem 0;padding:.4rem .8rem}
+fieldset.sim legend{font-weight:700;color:var(--warn);font-size:.9rem}
+#pay-btn{width:100%;min-height:52px;font-size:1.05rem;margin-top:.4rem}
+#pay-btn[disabled]{opacity:.6}
+.spin{display:inline-block;width:14px;height:14px;border:3px solid var(--mint);border-top-color:transparent;border-radius:50%;margin-right:8px;vertical-align:-2px;animation:giro 1s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.modal-bg{position:fixed;inset:0;background:rgba(32,32,110,.45);display:grid;place-items:center;z-index:30;padding:16px}
+.modal{background:#fff;border-radius:20px;padding:18px 20px;max-width:26rem;width:100%;box-shadow:0 20px 50px rgba(32,32,110,.35)}
+ol.viaje{padding-left:1.3rem}ol.viaje li{margin:.5rem 0;max-width:64ch}
+@media (max-width:360px){.wallets{grid-template-columns:1fr}}
+@media print{.demo-cinta,.sim-banner,#pay-form{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio" aria-label="HARI – Homenaje Activo, inicio"><span class="brand-text"><span class="brand-top"><span class="brand-name">HARI</span><svg class="brand-logo" viewBox="0 0 40 26" aria-hidden="true"><path d="M8 12 C 12 1, 28 1, 32 12" fill="none" stroke="#1A1AA6" stroke-width="2" stroke-dasharray="0.1 4.2" stroke-linecap="round"/><circle cx="8" cy="17" r="7" fill="#1A1AA6"/><circle cx="32" cy="17" r="7" fill="#58E3B6"/></svg></span><span class="brand-sub">Homenaje Activo</span></span></a>
+  <nav class="main" aria-label="Principal">
+    <a href="#inicio" data-nav="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Inicio</span></a>
+    <a href="#espacio" data-nav="espacio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="nav-space">Mi espacio</span></a>
+    <a href="#avisos" data-nav="avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20h4"/></svg><span>Avisos</span></a>
+  </nav></div>
+</header>
+<main id="main" class="wrap" tabindex="-1"></main>
+<p class="demo-cinta">Prototipo con datos ficticios · los pagos son simulados: no se cobra nada</p>
+<button type="button" id="proto-toggle" class="noprint" aria-expanded="false" aria-controls="proto">Prototipo</button>
+<aside id="proto" class="noprint" aria-label="Controles del prototipo" hidden>
+  <strong>Prototipo v2 · datos ficticios.</strong> No se envían correos y los pagos son simulados: no se cobra nada. Los enlaces solo funcionan en este navegador.
+  <div class="row"><label>Entrada <select id="variant"><option value="D">D · Dos caminos</option><option value="U">U · Gesto directo</option></select></label></div>
+  <div class="row"><a class="btn" href="#protectora">Vista protectora</a><a class="btn" href="#coordinacion">Vista coordinación</a><a class="btn" href="#pruebas">Atajos de prueba</a></div>
+  <div class="row"><button type="button" data-act="time" data-days="7">+7 días</button><button type="button" data-act="time" data-days="183">+6 meses</button><button type="button" data-act="reset">Reiniciar</button></div>
+  <div class="row"><label>Confirmaciones del proveedor <select id="entrega"><option value="auto">Automáticas</option><option value="retener">Retenidas (probar «pendiente»)</option></select></label></div>
+  <p id="clock" class="hint"></p>
+  <p class="hint">Versión pública: sin fotos. Las fotos provisionales del prototipo no tienen licencia documentada.</p>
+</aside>
+<script>
+"use strict";
+/* ---- Núcleo de pagos (pagos/nucleo.mjs, incrustado al construir) ---- */
+/* HARI · núcleo de pagos integrados (iteración del 7-12-2026).
+ *
+ * Lo usan el servidor preparado (pagos/servidor.mjs) y la demo estática (se incrusta en index.html al construir).
+ * Sin dependencias ni acceso a red. Importes siempre en céntimos (enteros).
+ *
+ * Principios:
+ * - El importe lo calcula el servidor a partir del catálogo; nunca se acepta un total enviado por el navegador.
+ * - Un pago solo se da por confirmado con un evento del proveedor (webhook verificado), nunca por el retorno del navegador.
+ * - Cada evento se aplica una sola vez (idempotencia por id de evento) y los efectos (homenaje, vídeo, correo, mapa,
+ *   necesidad, aviso a la protectora) se ejecutan una sola vez por pago.
+ * - HARI no custodia fondos ni cobra comisión durante el piloto: cargos directos a la cuenta conectada de la protectora.
+ * - La tarifa es ILUSTRATIVA y configurable. No es una tarifa confirmada por el proveedor.
+ */
+
+/** Tarifas ilustrativas (puntos básicos + fijo en céntimos). Pendientes de confirmar con el proveedor. */
+const TARIFAS = {
+  eee: { id: 'eee', etiqueta: '1,5 % + 0,25 €', pb: 150, fijo: 25, nota: 'Tarjetas habituales del Espacio Económico Europeo (ilustrativa)' },
+  otras: { id: 'otras', etiqueta: '3,25 % + 0,25 €', pb: 325, fijo: 25, nota: 'Otras tarjetas (ilustrativa, para mostrar que el neto puede variar)' },
+};
+const TARIFA_PREDETERMINADA = TARIFAS.eee;
+const COMISION_HARI_CENT = 0;
+const NETO_MINIMO_CENT = 100;
+const NETO_MAXIMO_CENT = 100000;
+/** Una reserva (pago iniciado y no resuelto) bloquea su parte del objetivo durante este tiempo. */
+const RESERVA_MS = 30 * 60 * 1000;
+
+const ESTADOS_PAGO = ['pendiente', 'confirmado', 'fallido', 'cancelado', 'reembolsado', 'disputado'];
+/** Transiciones permitidas. Un evento que no encaja se registra y se ignora (por ejemplo, un «fallido» que llega tarde). */
+const TRANSICIONES = {
+  pendiente: ['confirmado', 'fallido', 'cancelado'],
+  fallido: ['confirmado', 'cancelado'],
+  cancelado: [],
+  confirmado: ['reembolsado', 'disputado'],
+  disputado: ['confirmado', 'reembolsado'],
+  reembolsado: [],
+};
+const EVENTO_A_ESTADO = {
+  'pago.confirmado': 'confirmado',
+  'pago.fallido': 'fallido',
+  'pago.cancelado': 'cancelado',
+  'reembolso.hecho': 'reembolsado',
+  'disputa.abierta': 'disputado',
+};
+const EFECTOS_CONFIRMACION = ['activar_homenaje', 'generar_video', 'enviar_correo', 'mapa_publico', 'actualizar_necesidad', 'aviso_protectora'];
+const EFECTOS_REEMBOLSO = ['actualizar_necesidad', 'aviso_protectora', 'avisar_persona'];
+
+class ErrorPago extends Error {
+  constructor(codigo, mensaje, extra = {}) { super(mensaje); this.codigo = codigo; Object.assign(this, extra); }
+}
+
+const entero = (v) => Number.isSafeInteger(v);
+
+/** Comisión estimada del proveedor sobre un total (redondeo al céntimo más próximo). */
+function comisionDe(totalCent, tarifa = TARIFA_PREDETERMINADA) {
+  if (!entero(totalCent) || totalCent < 0) throw new ErrorPago('importe', 'Importe no válido.');
+  return Math.floor((totalCent * tarifa.pb + 5000) / 10000) + tarifa.fijo;
+}
+
+/** Comisión con el redondeo más desfavorable (hacia arriba). Se usa para garantizar el neto con cualquier redondeo del proveedor. */
+function comisionMaxima(totalCent, tarifa = TARIFA_PREDETERMINADA) {
+  if (!entero(totalCent) || totalCent < 0) throw new ErrorPago('importe', 'Importe no válido.');
+  return Math.ceil((totalCent * tarifa.pb) / 10000) + tarifa.fijo;
+}
+
+/** Total mínimo que deja al menos «neto» a la protectora con la tarifa dada, redondee el proveedor hacia arriba o al más próximo.
+ * Sin gastos sorpresa: el total se ve desde el principio. Ejemplo: 25,00 € netos → 25,64 € (0,64 € de procesamiento). */
+function calcularImporte(netoCent, tarifa = TARIFA_PREDETERMINADA) {
+  if (!entero(netoCent) || netoCent < NETO_MINIMO_CENT || netoCent > NETO_MAXIMO_CENT) throw new ErrorPago('importe', 'Importe no válido.');
+  const d = 10000 - tarifa.pb;
+  let total = Math.floor(((netoCent + tarifa.fijo) * 10000 + d - 1) / d);
+  while (total - comisionMaxima(total, tarifa) < netoCent) total += 1;
+  while (total - 1 - comisionMaxima(total - 1, tarifa) >= netoCent) total -= 1;
+  const comision = comisionDe(total, tarifa);
+  return { neto: netoCent, total, gastos: total - netoCent, comisionEstimada: comision, netoEstimado: total - comision,
+    redondeo: total - comision - netoCent, comisionHari: COMISION_HARI_CENT, tarifa: tarifa.id };
+}
+
+/** Neto que quedaría con otra tarifa (para explicar que es una estimación). */
+function netoConTarifa(totalCent, tarifa) { return totalCent - comisionDe(totalCent, tarifa); }
+
+function euros(cent) {
+  const s = (Math.abs(cent) / 100).toFixed(2).replace('.', ',');
+  return (cent < 0 ? '−' : '') + s.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+}
+
+function nuevoAlmacen() {
+  return { pagos: {}, porIntento: {}, claves: {}, eventos: {}, registro: [], efectos: [], seq: 0 };
+}
+
+const vigente = (p, ahora) => p.estado === 'pendiente' && p.reservaHasta > ahora;
+
+/** Neto confirmado para una necesidad (las disputas abiertas no cuentan: el banco retiene el dinero). */
+function recaudado(almacen, necesidadId) {
+  return Object.values(almacen.pagos).filter((p) => p.necesidad === necesidadId && p.estado === 'confirmado').reduce((a, p) => a + p.neto, 0);
+}
+function reservado(almacen, necesidadId, ahora) {
+  return Object.values(almacen.pagos).filter((p) => p.necesidad === necesidadId && vigente(p, ahora)).reduce((a, p) => a + p.neto, 0);
+}
+/** Lo que aún se puede aportar: objetivo − recaudado antes de HARI − confirmado − reservado. */
+function restante(almacen, necesidad, ahora) {
+  const objetivo = necesidad.objetivoNetoCent ?? Infinity;
+  return Math.max(0, objetivo - (necesidad.recaudadoAntesCent ?? 0) - recaudado(almacen, necesidad.id) - reservado(almacen, necesidad.id, ahora));
+}
+
+/**
+ * Crea (o devuelve, si la clave ya se usó con los mismos datos) un pago pendiente con su reserva.
+ * catalogo: { [id]: { id, protectora, cuenta, activa, tipo:'dinero', objetivoNetoCent, recaudadoAntesCent } }
+ */
+function crearIntencion(almacen, catalogo, { necesidadId, netoCent, clave, seguimiento = 'terminar', homenaje = '', autorizaMapa = false, prueba = true }, ahora) {
+  if (typeof clave !== 'string' || clave.length < 8 || clave.length > 100) throw new ErrorPago('clave', 'Falta la clave de idempotencia.');
+  const previo = almacen.claves[clave];
+  if (previo) {
+    const p = almacen.pagos[previo];
+    if (p.necesidad !== necesidadId || p.neto !== netoCent) throw new ErrorPago('clave_reutilizada', 'Esta clave ya se usó con otros datos.');
+    return { pago: p, repetida: true };
+  }
+  const n = catalogo[necesidadId];
+  if (!n || n.tipo !== 'dinero') throw new ErrorPago('necesidad', 'Esta ayuda no admite aportaciones económicas.');
+  if (!n.activa) throw new ErrorPago('pausada', 'La protectora ha pausado esta ayuda.');
+  const desglose = calcularImporte(netoCent);
+  const queda = restante(almacen, n, ahora);
+  if (netoCent > queda) throw new ErrorPago('sobrefinanciacion', queda > 0 ? 'Ahora mismo solo falta una parte del objetivo.' : 'Esta ayuda ya está cubierta o tiene pagos en curso por lo que falta.', { restante: queda });
+  almacen.seq += 1;
+  const id = 'pg_' + String(almacen.seq).padStart(5, '0');
+  const p = { id, necesidad: n.id, protectora: n.protectora, cuenta: n.cuenta ?? null, neto: netoCent, total: desglose.total, gastos: desglose.gastos,
+    tarifa: desglose.tarifa, estado: 'pendiente', prueba: !!prueba, seguimiento, homenaje: String(homenaje).slice(0, 40), autorizaMapa: !!autorizaMapa,
+    creado: ahora, actualizado: ahora, reservaHasta: ahora + RESERVA_MS, intento: null, transferido: null, disputa: null,
+    historial: [{ estado: 'pendiente', en: ahora, por: 'intencion' }], efectos: {} };
+  almacen.pagos[id] = p; almacen.claves[clave] = id;
+  return { pago: p, repetida: false };
+}
+
+function vincularIntento(almacen, pagoId, intentoProveedor) {
+  const p = almacen.pagos[pagoId]; if (!p) throw new ErrorPago('pago', 'Pago desconocido.');
+  if (p.intento && p.intento !== intentoProveedor) throw new ErrorPago('intento', 'El pago ya está vinculado a otro intento.');
+  p.intento = intentoProveedor; almacen.porIntento[intentoProveedor] = pagoId; return p;
+}
+
+function efectos(almacen, p, lista, ahora, motivo) {
+  const hechos = [];
+  for (const tipo of lista) {
+    const k = motivo + ':' + tipo; if (p.efectos[k]) continue;
+    if (tipo === 'enviar_correo' && p.seguimiento !== 'correo') continue;
+    if (tipo === 'mapa_publico' && !p.autorizaMapa) continue;
+    p.efectos[k] = ahora; almacen.efectos.push({ pago: p.id, tipo, motivo, en: ahora }); hechos.push(tipo);
+  }
+  return hechos;
+}
+
+/**
+ * Aplica un evento del proveedor ya verificado. evento: { id, tipo, pago? | intento?, datos? }
+ * Devuelve { aplicado, duplicado, ignorado, motivo, efectos[] }. Nunca lanza por un evento repetido o fuera de orden.
+ */
+function aplicarEvento(almacen, evento, ahora) {
+  if (!evento || typeof evento.id !== 'string' || !evento.id) throw new ErrorPago('evento', 'Evento sin identificador.');
+  if (almacen.eventos[evento.id]) { almacen.registro.push({ evento: evento.id, tipo: evento.tipo, en: ahora, resultado: 'duplicado' }); return { duplicado: true, efectos: [] }; }
+  const pagoId = evento.pago ?? almacen.porIntento[evento.intento];
+  const p = pagoId && almacen.pagos[pagoId];
+  const fin = (resultado, extra = {}) => { almacen.eventos[evento.id] = { en: ahora, resultado }; almacen.registro.push({ evento: evento.id, tipo: evento.tipo, pago: p?.id ?? null, en: ahora, resultado }); return { ...extra, efectos: extra.efectos ?? [] }; };
+  if (!p) return fin('huerfano', { ignorado: true, motivo: 'pago_desconocido' });
+
+  if (evento.tipo === 'pago.requiere_accion') { p.requiereAccion = ahora; p.actualizado = ahora; return fin('aplicado', { aplicado: true }); }
+  if (evento.tipo === 'transferencia.hecha') {
+    if (p.estado !== 'confirmado' || p.transferido) return fin('ignorado', { ignorado: true, motivo: 'no_aplica' });
+    p.transferido = ahora; p.actualizado = ahora; p.historial.push({ estado: 'transferido', en: ahora, por: evento.id });
+    return fin('aplicado', { aplicado: true });
+  }
+  if (evento.tipo === 'disputa.cerrada') {
+    if (p.estado !== 'disputado') return fin('ignorado', { ignorado: true, motivo: 'sin_disputa' });
+    const ganada = evento.datos?.resultado === 'ganada';
+    p.disputa = { ...(p.disputa ?? {}), resultado: ganada ? 'ganada' : 'perdida', cerrada: ahora };
+    if (ganada) { p.estado = 'confirmado'; p.historial.push({ estado: 'confirmado', en: ahora, por: evento.id }); }
+    p.actualizado = ahora;
+    return fin('aplicado', { aplicado: true, efectos: efectos(almacen, p, ['actualizar_necesidad', 'aviso_protectora'], ahora, 'disputa_' + (ganada ? 'ganada' : 'perdida')) });
+  }
+  const destino = EVENTO_A_ESTADO[evento.tipo];
+  if (!destino) return fin('ignorado', { ignorado: true, motivo: 'tipo_desconocido' });
+  if (evento.datos?.total !== undefined && evento.datos.total !== p.total) return fin('rechazado', { ignorado: true, motivo: 'importe_distinto' });
+  if (!TRANSICIONES[p.estado].includes(destino)) return fin('ignorado', { ignorado: true, motivo: 'fuera_de_orden' });
+  const antes = p.estado;
+  p.estado = destino; p.actualizado = ahora; p.historial.push({ estado: destino, en: ahora, por: evento.id });
+  if (destino === 'fallido') p.motivoFallo = evento.datos?.motivo ?? 'rechazado';
+  if (destino === 'disputado') p.disputa = { abierta: ahora, resultado: null };
+  let hechos = [];
+  if (destino === 'confirmado' && antes !== 'disputado') hechos = efectos(almacen, p, EFECTOS_CONFIRMACION, ahora, 'confirmacion');
+  if (destino === 'reembolsado') hechos = efectos(almacen, p, EFECTOS_REEMBOLSO, ahora, 'reembolso');
+  if (destino === 'disputado') hechos = efectos(almacen, p, ['actualizar_necesidad', 'aviso_protectora'], ahora, 'disputa');
+  return fin('aplicado', { aplicado: true, efectos: hechos });
+}
+
+/** Libera las reservas caducadas que siguen pendientes y devuelve los pagos que hay que consultar al proveedor. */
+function pendientesDeRecuperar(almacen, ahora) {
+  return Object.values(almacen.pagos).filter((p) => ['pendiente', 'fallido'].includes(p.estado) && p.reservaHasta <= ahora).map((p) => p.id);
+}
+
+/** Aplica el estado consultado al proveedor como evento sintético idempotente (recuperación tras webhooks perdidos). */
+function recuperar(almacen, pagoId, estadoProveedor, ahora) {
+  const tipo = { confirmado: 'pago.confirmado', fallido: 'pago.fallido', cancelado: 'pago.cancelado', reembolsado: 'reembolso.hecho' }[estadoProveedor];
+  if (!tipo) return { ignorado: true, motivo: 'sin_cambio', efectos: [] };
+  return aplicarEvento(almacen, { id: `recuperacion:${pagoId}:${estadoProveedor}`, tipo, pago: pagoId }, ahora);
+}
+
+/** Compara el registro interno con el listado del proveedor. Devuelve las diferencias para revisión humana. */
+function conciliar(almacen, listadoProveedor) {
+  const dif = []; const vistos = new Set();
+  for (const r of listadoProveedor) {
+    const id = almacen.porIntento[r.intento];
+    if (!id) { dif.push({ tipo: 'solo_en_proveedor', intento: r.intento, total: r.total, estado: r.estado }); continue; }
+    vistos.add(id); const p = almacen.pagos[id];
+    if (p.total !== r.total) dif.push({ tipo: 'importe_distinto', pago: id, interno: p.total, proveedor: r.total });
+    if (p.estado !== r.estado) dif.push({ tipo: 'estado_distinto', pago: id, interno: p.estado, proveedor: r.estado });
+  }
+  for (const p of Object.values(almacen.pagos)) if (p.intento && !vistos.has(p.id) && p.estado !== 'pendiente') dif.push({ tipo: 'solo_en_hari', pago: p.id, estado: p.estado });
+  return { ok: dif.length === 0, diferencias: dif };
+}
+
+const IMG = {};
+const LOGO = "<svg class=\"brand-logo\" viewBox=\"0 0 40 26\" aria-hidden=\"true\"><path d=\"M8 12 C 12 1, 28 1, 32 12\" fill=\"none\" stroke=\"#1A1AA6\" stroke-width=\"2\" stroke-dasharray=\"0.1 4.2\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"17\" r=\"7\" fill=\"#1A1AA6\"/><circle cx=\"32\" cy=\"17\" r=\"7\" fill=\"#58E3B6\"/></svg>";
+const RAYS = `<svg class="rays" viewBox="0 0 46 40" aria-hidden="true"><path d="M8 30 18 22" stroke="#F0379B" stroke-width="5" stroke-linecap="round"/><path d="M16 12 24 17" stroke="#58E3B6" stroke-width="5" stroke-linecap="round"/><path d="M30 4 31 14" stroke="#F5A11C" stroke-width="5" stroke-linecap="round"/></svg>`;
+const ARROW = `<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>`;
+/* ===================== Datos ficticios ===================== */
+const SHELTERS = {
+  itsasargi:{name:"Refugio Itsasargi", town:"Donostia", verified:"Verificada por la coordinación · nov 2026", pay:"Bizum o transferencia con referencia"},
+  patas:{name:"Red Patas Abiertas", town:"Bilbao", verified:"Verificada por la coordinación · oct 2026", pay:"Enlace de pago de la entidad"},
+  mendi:{name:"Asociación Mendi", town:"Zegama", verified:"Verificada por la coordinación · nov 2026", pay:"Transferencia con referencia", rural:true}
+};
+const NEEDS = [
+  {id:"pienso", title:"Pienso para una semana", who:"Ron y sus compañeros", llega:"a Ron y sus compañeros les llegue íntegramente la ayuda que necesitan", shelter:"itsasargi", kind:"dinero", amount:8, remote:true,
+   what:"Aporta 8 € para comprar pienso. La protectora reúne el total y compra los sacos.",
+   goal:{label:"3 sacos de pienso", total:24, raisedBefore:16, asOf:"4 dic"}, surplus:"Si se supera el objetivo, lo sobrante va a la siguiente compra de pienso.",
+   othersBefore:2, verify:"La protectora confirmará que ha recibido tu aportación y, cuando compre el pienso, que los sacos han llegado.",
+   resultTotal:"la protectora recibió tres sacos", resultSolo:"la protectora compró tres sacos de pienso", deed:"aportaste 8 € a la compra de pienso",
+   factors:{wait:"7 semanas sin cubrir", urgent:"No es urgente", recent:"Ninguna ayuda en los últimos 30 días", invisible:"Necesidad poco visible (alimentación)", close:"Cierre verificable: la entrega de los sacos"},
+   affinity:["comida"]},
+  {id:"traducir", title:"Traduce la ficha de Beltza", who:"Beltza", shelter:"patas", kind:"gratis", minutes:15, remote:true, animal:"Beltza",
+   what:"Traduce al inglés una ficha corta (unas 120 palabras) para que más personas conozcan a Beltza.",
+   verify:"La protectora confirmará que ha recibido la traducción y, cuando la publique, que ya está en su web.",
+   resultTotal:"la ficha traducida de Beltza ya está publicada", resultSolo:"la ficha traducida de Beltza ya está publicada", deed:"tradujiste la ficha de Beltza",
+   factors:{wait:"Beltza lleva 10 meses esperando", urgent:"No es urgente", recent:"Ninguna ayuda en los últimos 30 días", invisible:"—", close:"Cierre verificable: la ficha publicada"},
+   affinity:["compania"]},
+  {id:"mantas", title:"Prepara mantas para el refugio", who:"El refugio", shelter:"itsasargi", kind:"presencial", minutes:120, remote:false, town:"Donostia",
+   slot:"Sábado 12 dic · 10:00–12:00", place:"Barrio de Martutene, Donostia (la dirección exacta se envía al comprometerte)",
+   what:"Ayuda al equipo a lavar, clasificar y preparar mantas para las camas del refugio.",
+   cancel:"Si no puedes ir, cancélalo desde Mi espacio hasta el viernes a las 20:00. No pasa nada.",
+   verify:"La protectora confirmará que asististe y cuántas camas se prepararon.",
+   resultTotal:"se prepararon cinco camas con las mantas clasificadas", resultSolo:"se prepararon cinco camas con las mantas clasificadas", deed:"ayudaste a preparar mantas en el refugio",
+   factors:{wait:"3 semanas sin cubrir", urgent:"Urgente antes del frío", recent:"1 ayuda en los últimos 30 días", invisible:"Necesidad poco visible (descanso)", close:"Cierre verificable: asistencia registrada"},
+   affinity:["siestas"]},
+  {id:"arena", title:"Arena para los gatos de Mendi", who:"Mora y los gatos de Mendi", llega:"a Mora y los gatos de Mendi les llegue íntegramente la ayuda que necesitan", shelter:"mendi", kind:"dinero", amount:12, remote:true,
+   what:"Aporta 12 € para un saco de arena. Con tu aportación se cubre el saco completo.",
+   goal:{label:"1 saco de arena", total:12, raisedBefore:0, asOf:"5 dic"}, surplus:"No admite más aportaciones cuando se cubre.",
+   othersBefore:0, verify:"La protectora confirmará que ha recibido tu aportación y que el saco ha llegado.",
+   resultTotal:"la protectora compró un saco de arena", resultSolo:"la protectora compró un saco de arena", deed:"aportaste 12 € para arena",
+   factors:{wait:"5 semanas sin cubrir", urgent:"No es urgente", recent:"Ninguna ayuda en los últimos 30 días", invisible:"Necesidad poco visible (higiene)", close:"Cierre verificable: el saco recibido", rural:"Protectora rural: se muestra a distancia sin perder prioridad por kilómetros"},
+   affinity:["comida"]},
+  {id:"manta", title:"Una manta lavable para Lua", who:"Lua", shelter:"itsasargi", kind:"cosas", remote:true, animal:"Lua", price:"unos 15 €",
+   what:"Compra una manta lavable de la lista de la protectora y envíala a su dirección de recogida.",
+   verify:"La protectora confirmará que la manta ha llegado.",
+   resultTotal:"Lua ya duerme con su manta nueva", resultSolo:"Lua ya duerme con su manta nueva", deed:"enviaste una manta para Lua",
+   factors:{wait:"Lua lleva 4 meses esperando", urgent:"No es urgente", recent:"Ninguna ayuda en los últimos 30 días", invisible:"—", close:"Cierre verificable: la manta recibida"},
+   affinity:["siestas"]},
+  {id:"fotos", title:"Fotos para Txiki", who:"Txiki", shelter:"patas", kind:"presencial", minutes:60, remote:false, town:"Bilbao", animal:"Txiki",
+   slot:"Domingo 13 dic · 11:00–12:00", place:"Parque de Etxebarria, Bilbao (punto exacto al comprometerte)",
+   what:"Haz unas fotos de Txiki paseando para su ficha de adopción.",
+   cancel:"Si no puedes ir, cancélalo desde Mi espacio hasta el sábado a las 20:00.",
+   verify:"La protectora confirmará que recibió las fotos y cuándo las publique.",
+   resultTotal:"la ficha de Txiki tiene fotos nuevas", resultSolo:"la ficha de Txiki tiene fotos nuevas", deed:"hiciste fotos de Txiki",
+   factors:{wait:"Txiki lleva 8 meses esperando", urgent:"No es urgente", recent:"Ninguna ayuda en los últimos 30 días", invisible:"—", close:"Cierre verificable: fotos publicadas"},
+   affinity:["paseos"]}
+];
+const AFFINITY = [
+  {id:"comida", label:"La hora de comer", why:"Ayudas relacionadas con la comida y la higiene diaria."},
+  {id:"siestas", label:"Las siestas", why:"Ayudas para que otros animales descansen mejor."},
+  {id:"paseos", label:"Los paseos", why:"Ayudas al aire libre."},
+  {id:"compania", label:"La compañía", why:"Ayudas para que otro animal encuentre a alguien con quien estar."}
+];
+const PLACES = [
+  {key:"donostia", label:"Donostia-San Sebastián (Gipuzkoa)", match:/^(donostia|san sebasti[aá]n|donostia[-\/ ]+san sebasti[aá]n|san sebasti[aá]n[-\/ ]+donostia|ss)$/i, cp:/^200(0[1-9]|1[0-8])$/},
+  {key:"bilbao", label:"Bilbao (Bizkaia)", match:/^bilbao|bilbo$/i, cp:/^480(0[1-9]|1[0-5])$/},
+  {key:"zegama", label:"Zegama (Gipuzkoa)", match:/^zegama|segura-zegama$/i, cp:/^20215$/},
+  {key:"tolosa", label:"Tolosa (Gipuzkoa)", match:/^tolosa$/i, cp:/^20400$/},
+  {key:"sanse-madrid", label:"San Sebastián de los Reyes (Madrid)", match:/^san sebasti[aá]n de los reyes|sanse$/i, cp:/^2870[0-9]$/}
+];
+const TOWN_OF = {donostia:"Donostia", bilbao:"Bilbao", zegama:"Zegama", tolosa:"Tolosa", "sanse-madrid":"San Sebastián de los Reyes"};
+
+/* ===================== Estado ===================== */
+const KEY = "hari-prototipo-v2";
+const LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE";
+function fresh(){
+  return {v:1, variant:"D", day:0, seq:0, helps:[], gifts:[], copies:[], inbox:[], user:{email:"", zone:"", zoneSaved:false, news:false, deleted:false},
+    ledger:[
+      {id:"c1", amount:8, concept:"", date:0, from:"Bizum ····1234", note:"sin concepto"},
+      {id:"c2", amount:8, concept:"", date:0, from:"Bizum ····9876", note:"sin concepto"}
+    ], timing:[], pause:{}};
+}
+let S;
+try{ S = JSON.parse(localStorage.getItem(KEY)) || fresh(); }catch(e){ S = fresh(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ===================== Utilidades ===================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const need = id => NEEDS.find(n => n.id === id);
+const shelter = n => SHELTERS[n.shelter];
+const BASE = new Date(2026, 11, 5);
+function dateOf(day){ const d = new Date(BASE); d.setDate(d.getDate() + day); return d; }
+function fmt(day){ return dateOf(day).toLocaleDateString("es-ES", {day:"numeric", month:"short", year:"numeric"}); }
+function today(){ return S.day; }
+function refCode(n){ const num = String(n).padStart(4, "0"); return `HA-${num}-${LETTERS[n % 23]}`; }
+function checkRef(r){ const m = /^HA-(\d{4})-([A-Z])$/.exec(String(r).trim().toUpperCase()); if(!m) return {ok:false, why:"formato"}; const n = +m[1]; return LETTERS[n % 23] === m[2] ? {ok:true, n} : {ok:false, why:"control", n}; }
+function token(){ return Math.random().toString(36).slice(2, 10); }
+function costTag(n){
+  if(n.kind === "dinero") return `<span class="tag money">${n.amount} €</span>`;
+  if(n.kind === "gratis") return `<span class="tag free">Gratis · ${n.minutes} min</span>`;
+  if(n.kind === "presencial") return `<span class="tag free">Gratis · en persona · ${Math.round(n.minutes/60)} h</span>`;
+  if(n.kind === "cosas") return `<span class="tag money">Cosas · ${esc(n.price)}</span>`;
+  return "";
+}
+function placeTag(n){ return n.remote ? `<span class="tag place">A distancia</span>` : `<span class="tag place">${esc(n.town)}</span>`; }
+function animalLabel(n){
+  if(!n.animal) return "";
+  const clash = S.helps.some(h => h.pet && h.pet.toLowerCase() === n.animal.toLowerCase());
+  return clash ? `${n.animal} (de ${shelter(n).name})` : n.animal;
+}
+function title(n){ return n.animal ? n.title.replace(n.animal, animalLabel(n)) : n.title; }
+function userZoneKey(){ return S.user.zone || ""; }
+function viable(n){
+  if(S.pause[n.id]) return false;
+  if(n.kind === "dinero" && n.goal && n.goal.total <= raised(n)) return false;
+  if(n.remote) return true;
+  const z = userZoneKey(); if(!z) return false;
+  return TOWN_OF[z] === n.town;
+}
+function raised(n){ if(!n.goal) return 0; return n.goal.raisedBefore + S.helps.filter(h => h.need === n.id && ["recibida","resultado"].includes(h.state)).reduce((a, h) => a + (h.amount || 0), 0); }
+/* Motor de sugerencia: excluye lo inviable; ordena por urgencia, necesidad poco visible y espera; alterna gratis/dinero */
+function suggestions(){
+  const score = n => (n.factors.urgent.startsWith("Urgente") ? 3 : 0) + (n.factors.invisible !== "—" ? 2 : 0) + (n.factors.rural ? 1 : 0) + 1;
+  return NEEDS.filter(viable).sort((a, b) => score(b) - score(a));
+}
+function gestures(){
+  const s = suggestions();
+  const free = s.find(n => n.kind === "gratis" || n.kind === "presencial");
+  const money = s.find(n => n.kind === "dinero");
+  return [free, money].filter(Boolean);
+}
+function stateLabel(h){
+  if(h.state === "indicada" && need(h.need).kind === "presencial") return "Apuntada";
+  return {elegida:"Elegida", indicada:"Has indicado que ya lo hiciste", recibida:"Recibida por la protectora", resultado:"Resultado confirmado", problema:"Algo no salió como se esperaba", devolucion:"Devolución acordada", cancelada:"Cancelada por ti"}[h.state] || h.state;
+}
+function stateClass(h){ return {resultado:"ok", recibida:"ok", problema:"bad", devolucion:"bad", cancelada:""}[h.state] || "pend"; }
+function notify(h, subject, body){
+  if(h.follow !== "correo" || S.user.deleted) return;
+  S.inbox.unshift({day:today(), to:S.user.email, subject, body, help:h.id});
+}
+
+/* ===================== Textos de estado (recuerdo) ===================== */
+function contributors(h){ const n = need(h.need); return (n.othersBefore || 0) + S.helps.filter(x => x.need === n.id && ["recibida","resultado","indicada"].includes(x.state)).length; }
+function memoryText(h){
+  const n = need(h.need), sh = shelter(n), pet = h.pet;
+  if(h.state === "resultado"){
+    const head = pet ? `Algo bueno ha pasado en el mundo gracias a ${pet}.` : "Algo bueno ha pasado en el mundo.";
+    const many = contributors(h) > 1;
+    const lead = pet ? `En su recuerdo, ${n.deed.replace("aportaste 8 €", `aportaste ${h.amount ?? n.amount} €`)}.` : `${cap(n.deed.replace("aportaste 8 €", `aportaste ${h.amount ?? n.amount} €`))}.`;
+    const body = n.kind === "dinero" && n.goal && n.goal.total > (h.amount || 0)
+      ? `${lead} ${many ? "Con la ayuda de varias personas, " + n.resultTotal : "Con tu aportación, " + n.resultSolo}.`
+      : `${lead} ${cap(n.resultSolo)}.`;
+    return {kind:"resultado", head, body, foot:`Confirmado por ${sh.name} el ${fmt(h.resultDay)}.`};
+  }
+  const head = "Recuerdo de tu gesto";
+  if(n.kind === "presencial" && ["elegida","indicada"].includes(h.state)) return {kind:"gesto", head, body:`${pet ? `En recuerdo de ${pet}, te` : "Te"} has apuntado a «${n.title}» (${n.slot}). ${sh.name} confirmará tu asistencia después.`, foot:""};
+  const deed = pet ? `En recuerdo de ${pet}, ${n.deed.replace("aportaste 8 €", `aportaste ${h.amount ?? n.amount} €`)}.` : `${cap(n.deed.replace("aportaste 8 €", `aportaste ${h.amount ?? n.amount} €`))}.`;
+  let status = "";
+  if(h.state === "indicada" || h.state === "elegida") status = `${sh.name} aún no ha confirmado que lo recibió (desde el ${fmt(h.doneDay ?? h.day)}).`;
+  if(h.state === "recibida") status = n.kind === "dinero" ? `${sh.name} ha recibido tus ${h.amount} € para ${n.id === "pienso" ? "pienso" : "esta necesidad"}. Cuando ${n.id === "pienso" ? "el pienso llegue" : "haya un resultado"}, te lo contamos.` : `${sh.name} ha recibido tu ayuda. Cuando haya un resultado, te lo contamos.`;
+  if(h.state === "problema") status = `${sh.name} no ha podido usar tu ayuda para «${n.title}». Te propone: ${h.problem.alt}. No se cambiará nada sin tu permiso.`;
+  if(h.state === "devolucion") status = `Acordaste con ${sh.name} la devolución de tu aportación. La gestiona directamente la protectora.`;
+  if(h.state === "cancelada") status = "Cancelaste esta ayuda.";
+  return {kind:"gesto", head, body:`${deed} ${status}`, foot:""};
+}
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+function avatar(n, cls = ""){ return n.photo ? `<img class="av ${cls}" src="${IMG[n.photo]}" alt="${esc(n.who || "")}">` : `<span class="av ph ${cls}" aria-hidden="true">${esc((n.who || n.title).charAt(0))}</span>`; }
+function chips(n){ return `<div class="chips">${costTag(n)}${placeTag(n)}${n.factors.invisible !== "—" ? `<span class="tag soft">Poco visible</span>` : ""}</div>`; }
+function itemRow(n){ return `<a class="item" href="#necesidad/${n.id}">${avatar(n, "sm")}<span><span class="t">${esc(title(n))}</span><br><span class="s">${esc(shelter(n).name)} · ${n.remote ? "a distancia" : esc(n.town)}</span>${chips(n)}</span>${ARROW}</a>`; }
+function gestureCard(n){ const free = n.kind === "gratis" || n.kind === "presencial"; return `<a class="gesto ${free ? "" : "money"}" href="#necesidad/${n.id}">${avatar(n, "sm")}<span class="g-txt"><span class="tag ${free ? "free" : "money"}" style="justify-self:start">${free ? (n.kind === "gratis" ? `Gratis · ${n.minutes} min` : "Gratis · en persona") : `${n.amount} €`}</span><strong>${esc(title(n))}</strong><span class="hint">${esc(shelter(n).name)}</span><span class="go">Ver esta ayuda</span></span></a>`; }
+function needCard(n){ return itemRow(n); }
+function stepsBar(h){
+  const order = ["indicada","recibida","resultado"]; const idx = order.indexOf(h.state);
+  const lab = need(h.need).kind === "presencial" ? ["Apuntada","Asistencia confirmada","Resultado"] : ["Hecha por ti","Recibida","Resultado"];
+  if(h.state === "problema" || h.state === "devolucion") return `<ol class="steps" aria-label="Estado"><li class="on">${lab[0]}</li><li class="bad">Algo no salió como se esperaba</li><li>${lab[2]}</li></ol>`;
+  return `<ol class="steps" aria-label="Estado de la ayuda">${lab.map((l, i) => `<li class="${i <= idx ? "on" : ""}"${i === idx ? ' aria-current="step"' : ""}>${l}</li>`).join("")}</ol>`;
+}
+function memoryView(m, n, opts = {}){
+  const confirmed = m.kind === "resultado";
+  const photo = n && n.photo ? `<div class="m-photo"><img src="${IMG[n.photo]}" alt="${esc(n.who || "")}"><span class="m-badge">${confirmed ? `✓ Confirmado por ${esc(shelter(n).name)}` : m.kind === "posible" ? "Pago confirmado · resultado pendiente" : "Pendiente de confirmar"}</span>${n.animal ? `<span class="m-tag">${esc(n.animal)}</span>` : ""}</div>` : "";
+  const big = !photo && opts.pet ? `<div class="m-big" aria-hidden="true">${esc(opts.pet)}</div>` : "";
+  return `<section class="memory ${confirmed ? "" : "gesto-m"}" aria-label="Recuerdo">
+    <div class="m-top"><span class="m-logo">HARI${LOGO.replace('class="brand-logo"', "")}</span>${confirmed ? RAYS.replace('class="rays"', 'class="rays" style="position:static"') : ""}</div>
+    ${opts.from !== undefined ? `<p class="hint">${esc(opts.from || "Alguien")} ha hecho algo bueno en tu recuerdo. No tienes que hacer nada.</p>` : ""}
+    ${opts.pet && photo ? `<span class="m-label">${esc(opts.pet)}</span>` : ""}
+    <div class="pair ${photo ? "with-photo" : ""}"><div>${big}
+      <p class="head">${esc(m.head)}</p>
+      <div class="thread" aria-hidden="true"></div>
+      <p class="body">${esc(m.body)}</p>
+      ${m.foot ? `<p class="hint">${esc(m.foot)}</p>` : ""}
+      ${opts.fixed ? `<p class="hint">Copia fija guardada el ${esc(fmt(opts.fixed))}: muestra el estado de ese día.</p>` : ""}
+    </div>${photo}</div>
+  </section>`;
+}
+function memoryCard(h, opts = {}){ return memoryView(memoryText(h), need(h.need), {pet:h.pet, ...opts}); }
+
+/* ===================== Vistas ===================== */
+const V = {};
+V.inicio = () => {
+  const hero = `<section class="hero-x"><h1 tabindex="-1">Un recuerdo puede hacer <span class="u-name">algo bueno</span>.</h1>
+    <p class="why">Ayuda a un animal de una protectora en recuerdo de alguien especial. Con dinero, con cosas o con tu tiempo. La protectora confirma lo que pasa.</p></section>`;
+  const open = S.helps.filter(h => ["elegida","indicada","recibida","problema","pagada"].includes(h.state));
+  const pending = open.length ? `<section class="card"><h2>Tus ayudas en marcha</h2>${open.map(h => `<p><a href="#ayuda/${h.id}">${esc(need(h.need).title)}</a> · <span class="state ${stateClass(h)}">${esc(stateLabel(h))}</span></p>`).join("")}</section>` : "";
+  if(S.variant === "U"){
+    const g = gestures();
+    return hero + `<h2 style="margin-top:.8rem">Un pequeño gesto para hoy</h2>
+      <p class="hint">Dos propuestas posibles ahora, sin moverte de casa. Una es gratuita.</p>
+      <div class="gestos">${g.map(gestureCard).join("")}</div>
+      <div class="row"><a class="btn" href="#a-mi-manera">Ver más ayudas</a><a class="btn" href="#cerca">Buscar cerca de mí</a></div>` + pending;
+  }
+  const btn = t => `<span class="f-btn">${t} ${ARROW.replace('class="arrow"', "")}</span>`;
+  return hero + `<div class="fichas">
+    <div class="ficha-c"><a class="ficha f-uno" href="#uno"><span class="f-txt"><h2><span>1</span><span class="a">a</span><span>1</span></h2><span class="f-und" aria-hidden="true"></span><p class="f-sub">Conoce a un animal</p><span class="f-btn-gap"></span>${btn("Conocer a un animal")}</span></a></div>
+    <div class="ficha-c"><a class="ficha f-mia" href="#a-mi-manera"><span class="f-txt"><h2>A mi manera</h2><span class="f-und" aria-hidden="true"></span><p class="f-sub">Elige cómo ayudar</p><span class="f-btn-gap"></span>${btn("Elegir cómo ayudar")}</span></a></div>
+  </div>` + pending;
+};
+V.uno = (params) => {
+  const list = suggestions();
+  if(!list.length) return `<h1 tabindex="-1">Ahora no hay ayudas disponibles</h1><a class="btn" href="#a-mi-manera">Ver todas</a>`;
+  const i = Math.max(0, Math.min(list.length - 1, +(params[0] || 0)));
+  const n = list[i];
+  const lead = {dinero:"Y podría ser gracias a ti.", gratis:"Y puede empezar gracias a ti.", presencial:"Y podría ser contigo.", cosas:"Y podría ser gracias a ti."}[n.kind];
+  return `<h1 tabindex="-1" class="hint" style="font-size:1rem;font-weight:600;color:var(--muted);margin:.2rem 0">1 a 1 · ${i + 1} de ${list.length}</h1>
+    <article class="one-card">${RAYS}${avatar(n)}<h2>${esc(n.who || shelter(n).name)}</h2>
+      <p class="hint" style="margin:0">Necesita</p><p class="need">${esc(title(n))}</p><p class="lead"><em>${lead}</em></p>${chips(n)}
+      <a class="btn primary" href="#necesidad/${n.id}">Ver cómo ayudar</a>
+      <p class="hint" style="margin:0">${esc(shelter(n).name)} · ${n.remote ? "a distancia" : esc(n.town)}</p></article>
+    ${whyBlock(n)}
+    <div class="row"><a class="btn" href="#uno/${(i - 1 + list.length) % list.length}">Anterior</a><a class="btn" href="#uno/${(i + 1) % list.length}">Ver otra ayuda</a><a class="btn" href="#a-mi-manera">Elegir a mi manera</a></div>
+    ${S.user.zone ? "" : `<p class="hint">Solo ves ayudas a distancia. <a href="#cerca">Indica tu zona</a> para ver también ayudas en persona.</p>`}`;
+};
+function whyBlock(n){
+  const f = n.factors;
+  const lines = [f.urgent, f.wait, f.recent, f.invisible !== "—" ? f.invisible : "", f.rural || "", n.remote ? "Se puede hacer a distancia" : `En persona en ${n.town}, cerca de la zona que indicaste`, f.close].filter(Boolean);
+  return `<details><summary>¿Por qué aparece esta ayuda?</summary><ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul><p class="hint">El orden mezcla estos datos de la protectora. No usa tu historial ni lo que gastas.</p></details>`;
+}
+V["a-mi-manera"] = (params) => {
+  const f = params[0] || "todas";
+  let list = NEEDS.filter(viable);
+  if(f === "gratis") list = list.filter(n => n.kind === "gratis" || n.kind === "presencial");
+  if(f === "dinero") list = list.filter(n => n.kind === "dinero" || n.kind === "cosas");
+  const aff = AFFINITY.find(a => a.id === f);
+  if(aff) list = NEEDS.filter(n => n.affinity.includes(aff.id) && viable(n));
+  const hidden = NEEDS.filter(n => !n.remote && !viable(n)).length;
+  const filt = (id, label) => `<a href="#a-mi-manera/${id}" ${f === id ? 'aria-current="true"' : ""}>${label}</a>`;
+  return `<h1 tabindex="-1">A mi manera</h1>
+    <p class="why" style="margin-top:0">Elige por tiempo, habilidades, cosas o dinero.</p><nav class="filters" aria-label="Filtros">${filt("todas","Todas")}${filt("gratis","Sin dinero")}${filt("dinero","Con dinero o cosas")}<a href="#cerca">Cerca de mí</a></nav>
+    <details ${aff ? "open" : ""}><summary>Una ayuda que te recuerde a… (opcional)</summary>
+      <p class="hint">Elige un momento cotidiano, si quieres. No hace falta contar nada.</p>
+      <nav class="filters" aria-label="Momentos">${AFFINITY.map(a => filt(a.id, esc(a.label))).join("")}<a href="#a-mi-manera">Saltar</a></nav>
+      ${aff ? `<p>${esc(aff.why)}</p>` : ""}
+    </details>
+    <div class="list">${list.map(itemRow).join("") || `<p>No hay ayudas con este filtro ahora mismo.</p>`}</div>
+    ${hidden && !S.user.zone ? `<p class="hint">Hay ${hidden} ayudas en persona que no se muestran porque no sabemos tu zona. <a href="#cerca">Indicar zona</a></p>` : ""}`;
+};
+V.cerca = (params) => {
+  const saved = S.user.zone ? `<div class="note">Zona actual: <strong>${esc(PLACES.find(p => p.key === S.user.zone).label)}</strong>${S.user.zoneSaved ? " (recordada en este dispositivo)" : " (solo para esta visita)"}. <button type="button" class="link" data-act="zone-clear">Borrar zona</button></div>` : "";
+  const amb = params[0] === "ambiguo" ? `<div class="note warn" role="status"><p>Hay más de un lugar con ese nombre. ¿Cuál es?</p><div class="row"><button type="button" data-act="zone-pick" data-key="donostia">Donostia-San Sebastián (Gipuzkoa)</button><button type="button" data-act="zone-pick" data-key="sanse-madrid">San Sebastián de los Reyes (Madrid)</button></div></div>` : "";
+  const none = params[0] === "desconocido" ? `<div class="note warn" role="status">No reconocemos «${esc(decodeURIComponent(params[1] || ""))}». Prueba con el nombre del municipio o el código postal.</div>` : "";
+  return `<h1 tabindex="-1">Ayudar cerca de ti</h1>${saved}${amb}${none}
+    <form id="zone-form" class="card"><label class="blk"><span>Municipio o código postal</span><input type="text" name="zone" autocomplete="postal-code" inputmode="text" aria-describedby="zone-h"></label>
+    <p id="zone-h" class="hint">Solo usamos el municipio. No guardamos tu dirección. Ejemplos de la demo: Donostia, San Sebastián, 20008, Bilbao, Zegama, Tolosa.</p>
+    <label><input type="checkbox" name="remember"> Recordar mi zona en este dispositivo</label>
+    <div class="row"><button class="primary">Buscar</button><button type="button" data-act="geo">Usar mi ubicación</button></div></form>
+    <a class="btn" href="#a-mi-manera">Prefiero ayudar a distancia</a>`;
+};
+V.zona = () => {
+  const z = S.user.zone, town = TOWN_OF[z];
+  const local = NEEDS.filter(n => !n.remote && n.town === town && !S.pause[n.id]);
+  const label = PLACES.find(p => p.key === z).label;
+  if(!local.length) return `<h1 tabindex="-1">Ahora no hay ayudas en persona en ${esc(label)}</h1>
+    <p>Puedes ayudar a distancia, también a protectoras pequeñas de zonas rurales.</p>
+    <div class="list">${NEEDS.filter(n => n.remote && viable(n)).map(itemRow).join("")}</div>
+    <div class="row"><a class="btn" href="#cerca">Cambiar zona</a></div>`;
+  return `<h1 tabindex="-1">Ayudas en persona en ${esc(label)}</h1><div class="list">${local.map(itemRow).join("")}</div>
+    <div class="row"><a class="btn" href="#a-mi-manera">Ver también ayudas a distancia</a><a class="btn" href="#cerca">Cambiar zona</a></div>`;
+};
+V.necesidad = (params) => {
+  const n = need(params[0]);
+  if(!n) return `<h1 tabindex="-1">Esta ayuda ya no existe</h1><a class="btn" href="#a-mi-manera">Ver otras ayudas</a>`;
+  const sh = shelter(n);
+  const closed = !viable(n);
+  const why = closed ? (S.pause[n.id] ? "La protectora ha pausado esta ayuda." : !n.remote ? `Es en persona en ${n.town} y no coincide con tu zona.` : "Ya está cubierta.") : "";
+  const prog = n.goal && n.goal.total > n.amount ? `<div class="note"><strong>${raised(n)} € de ${n.goal.total} €</strong> para ${esc(n.goal.label)} · dato de la protectora del ${esc(n.goal.asOf)}.<br><span class="hint">${esc(n.surplus)}</span></div>` : "";
+  const pres = n.kind === "presencial" ? `<div class="note"><strong>${esc(n.slot)}</strong><br>${esc(n.place)}<br><span class="hint">${esc(n.cancel)}</span></div>` : "";
+  return `<p class="noprint"><a href="#a-mi-manera">← Todas las ayudas</a></p>
+    <div class="need-head">${avatar(n)}${n.photo ? RAYS : ""}<div><p class="hint" style="margin:0">${esc(n.who || "")}</p><h1 tabindex="-1">${esc(title(n))}</h1>${chips(n)}</div></div>
+    <p class="why">${esc(n.what)}</p>
+    ${pres}${prog}
+    <p>Organiza <strong>${esc(sh.name)}</strong> (${esc(sh.town)}). <span class="hint">${esc(sh.verified)}</span></p>
+    ${closed ? `<div class="note warn" role="status">${esc(why)} <a href="#a-mi-manera">Ver otras ayudas</a>${!n.remote && !S.user.zone ? ` · <a href="#cerca">Indicar zona</a>` : ""}</div>` : `<div class="next"><strong>Próximo paso</strong>Eliges si quieres saber qué pasa y después vas al canal de ${esc(sh.name)}. HARI no toca el dinero.<div class="row" style="margin-bottom:0"><a class="btn primary" href="#ayudar/${n.id}">Quiero ayudar</a></div></div>`}
+    <details><summary>Qué se confirmará</summary><p>${esc(n.verify)}</p></details>
+    ${whyBlock(n)}`;
+};
+V.ayudar = (params) => {
+  const n = need(params[0]); if(!n || !viable(n)) return V.necesidad(params);
+  const sh = shelter(n);
+  return `<p><a href="#necesidad/${n.id}">← Volver a la ayuda</a></p>
+  <h1 tabindex="-1">${esc(title(n))}</h1>
+  <form id="help-form" data-need="${n.id}">
+   <fieldset class="card"><legend><h2>¿Quieres saber qué pasa con tu ayuda?</h2></legend>
+    <p class="hint">Elígelo antes de ir a ${esc(sh.name)}. Nada de esto garantiza que la protectora la haya recibido: eso solo lo confirma ella.</p>
+    <label class="choice"><input type="radio" name="follow" value="correo"> Avísame por correo<small>Te escribiremos solo sobre esta ayuda: cuando llegue y cuando haya un resultado. Nada más.</small></label>
+    <label class="blk" id="email-wrap" hidden><span>Tu correo</span><input type="email" name="email" autocomplete="email" value="${esc(S.user.email)}"></label>
+    <label class="choice"><input type="radio" name="follow" value="enlace"> Guardar enlace de seguimiento<small>Quien tenga el enlace podrá ver cómo va. No incluye tu nombre. Si lo pierdes, no podremos recuperarlo.</small></label>
+    <label class="choice"><input type="radio" name="follow" value="terminar"> Prefiero terminar aquí<small>Tu ayuda cuenta igual. No sabrás si llegó. Podrás guardar el recuerdo de tu gesto.</small></label>
+   </fieldset>
+   <div class="card">
+    <label class="blk"><span>¿En recuerdo de quién? (opcional)</span><input type="text" name="pet" maxlength="40" autocomplete="off" aria-describedby="pet-h"></label>
+    <p id="pet-h" class="hint">El nombre de tu animal. Si lo dejas vacío, el recuerdo no llevará nombre. No hace falta que des el tuyo.</p>
+    ${n.kind === "dinero" ? `<label class="blk"><span>Importe (€)</span><input type="number" name="amount" min="1" max="${n.goal.total}" step="1" value="${n.amount}"></label>` : ""}
+   </div>
+   <button class="primary">Continuar</button>
+  </form>`;
+};
+V.canal = (params) => {
+  const h = S.helps.find(x => x.id === params[0]); if(!h) return V.notfound();
+  const n = need(h.need), sh = shelter(n);
+  let how = "";
+  if(n.kind === "dinero") how = `<div class="card"><h2>Haz tu aportación en el canal de ${esc(sh.name)}</h2><p>Canal: ${esc(sh.pay)} (simulado).</p>
+    <p>Importe: <strong>${h.amount} €</strong></p><p>Referencia para el concepto: <strong class="ref">${esc(h.ref)}</strong> <button type="button" data-act="copy" data-text="${esc(h.ref)}">Copiar</button></p>
+    <p class="hint">La letra final sirve para detectar errores al copiarla. HARI no recibe ni guarda tu dinero.</p>
+    <label><input type="checkbox" id="typo"> Simular que escribo mal la referencia</label></div>`;
+  if(n.kind === "cosas") how = `<div class="card"><h2>Compra en la lista de ${esc(sh.name)}</h2><p>Lista de deseos (simulada): «Manta lavable 100×70».</p><p>Escribe la referencia <strong class="mono">${esc(h.ref)}</strong> en la nota del pedido.</p></div>`;
+  if(n.kind === "gratis") how = `<div class="card"><h2>Tu tarea</h2><p>Texto de la ficha de Beltza (simulado). Envía la traducción a ${esc(sh.name)} con la referencia <strong class="mono">${esc(h.ref)}</strong>.</p></div>`;
+  if(n.kind === "presencial") how = `<div class="card"><h2>Te esperan</h2><p><strong>${esc(n.slot)}</strong><br>${esc(n.place)}</p><p class="hint">${esc(n.cancel)}</p><p>Referencia: <strong class="mono">${esc(h.ref)}</strong></p></div>`;
+  return `<h1 tabindex="-1">${esc(n.title)}</h1>${how}
+    <div class="row"><button class="primary" type="button" data-act="did" data-id="${h.id}">${n.kind === "presencial" ? "Me apunto" : "Ya lo he hecho"}</button><a class="btn" href="#ayuda/${h.id}">Lo haré más tarde</a></div>
+    <p class="hint">${n.kind === "presencial" ? "La protectora confirmará tu asistencia después." : "Indicarlo ayuda a la protectora a encontrar tu ayuda. Si no lo indicas, puede confirmarla igualmente con la referencia."}</p>`;
+};
+V.hecho = (params) => {
+  const h = S.helps.find(x => x.id === params[0]); if(!h) return V.notfound();
+  let fol = "";
+  if(h.follow === "correo") fol = `<div class="note ok">Te avisaremos en <strong>${esc(S.user.email)}</strong> cuando ${esc(shelter(need(h.need)).name)} confirme algo. <span class="hint">(Simulado: los avisos aparecen en «Avisos».)</span></div>`;
+  if(h.follow === "enlace") fol = `<div class="note ok"><p>Tu enlace de seguimiento:</p><p class="mono">${esc(location.href.split("#")[0])}#s/${esc(h.track)}</p><div class="row"><button type="button" data-act="copy" data-text="${esc(location.href.split("#")[0] + "#s/" + h.track)}">Copiar</button><button type="button" data-act="share" data-text="${esc(location.href.split("#")[0] + "#s/" + h.track)}">Enviármelo</button><a class="btn" href="#s/${esc(h.track)}">Abrir</a></div><p class="hint">Más tarde puedes añadir un correo desde el enlace.</p></div>`;
+  if(h.follow === "terminar") fol = `<div class="note">Has elegido terminar aquí. La protectora recibirá tu ayuda igualmente. <span class="hint">(En la demo la ayuda sigue visible para poder simular la confirmación.)</span></div>`;
+  return `<h1 tabindex="-1">Gracias</h1>${fol}${memoryCard(h)}
+    <div class="row"><button type="button" data-act="print">Guardar el recuerdo de tu gesto</button><a class="btn" href="#inicio">Volver al inicio</a></div>`;
+};
+V.s = (params) => {
+  const h = S.helps.find(x => x.track === params[0]);
+  if(!h) return `<h1 tabindex="-1">Este enlace no está disponible</h1><p>Puede que se haya borrado el espacio al que pertenecía.</p>`;
+  return `<h1 tabindex="-1">Seguimiento de una ayuda</h1>${stepsBar(h)}<p><span class="state ${stateClass(h)}">${esc(stateLabel(h))}</span></p>${memoryCard(h)}
+    ${S.user.email ? "" : `<form id="add-email" data-id="${h.id}" class="card"><label class="blk"><span>¿Quieres recibir avisos? (opcional)</span><input type="email" name="email" autocomplete="email"></label><button>Añadir correo</button></form>`}`;
+};
+V.espacio = () => {
+  const pet = (S.helps.find(h => h.pet) || {}).pet;
+  const titleTxt = pet ? `El espacio de ${pet}` : "Mi espacio";
+  const items = S.helps.filter(h => h.state !== "elegida" || true).map(h => {
+    const n = need(h.need);
+    const actions = [`<a class="btn" href="#ayuda/${h.id}">Ver</a>`];
+    return `<section class="card" style="display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center">${avatar(n, "sm")}<div><h2 style="margin:0">${esc(n.title)}</h2><p style="margin:.2rem 0"><span class="state ${stateClass(h)}">${esc(stateLabel(h))}</span> · ${esc(fmt(h.day))}</p><div class="row" style="margin:.3rem 0 0">${actions.join("")}</div></div></section>`;
+  }).join("");
+  const copies = S.copies.length ? `<h2>Regalos que has guardado</h2>${S.copies.map(c => memoryView(c.text, need(c.needId), {fixed:c.day, pet:c.pet})).join("")}` : "";
+  return `<h1 tabindex="-1">${esc(titleTxt)}</h1>
+    ${S.user.deleted ? `<div class="note">Has borrado tu espacio. Puedes empezar de nuevo cuando quieras.</div>` : ""}
+    ${items || `<p>Aquí aparecerán tus ayudas y recuerdos.</p><a class="btn primary" href="#inicio">Buscar una ayuda</a>`}
+    ${copies}
+    <div class="row"><a class="btn" href="#privacidad">Privacidad, noticias y borrado</a><a class="btn" href="#regalos">Regalos enviados</a></div>`;
+};
+function nextStep(h){
+  const n = need(h.need), sh = shelter(n);
+  const t = {elegida:`Te falta hacer la ayuda en el canal de ${sh.name}.`, indicada: n.kind === "presencial" ? `Te esperan: ${n.slot}.` : `Ahora ${sh.name} tiene que comprobar que le ha llegado. Tú no tienes que hacer nada más.`, recibida:`${sh.name} ya lo ha recibido. Falta el resultado: te lo contaremos cuando ocurra.`, resultado:"Ya está. Puedes guardar el recuerdo o regalarlo.", problema:"Elige qué prefieres que se haga con tu ayuda.", devolucion:"La protectora gestiona la devolución contigo.", cancelada:"No tienes nada pendiente."}[h.state];
+  return t ? `<div class="next"><strong>Próximo paso</strong>${esc(t)}</div>` : "";
+}
+V.ayuda = (params) => {
+  const h = S.helps.find(x => x.id === params[0]); if(!h) return V.notfound();
+  const n = need(h.need);
+  const can = canGift(h);
+  let extra = "";
+  if(h.state === "problema") extra = `<div class="card"><h2>¿Qué prefieres?</h2><div class="row"><button type="button" data-act="accept-alt" data-id="${h.id}">Aceptar la propuesta</button><button type="button" data-act="refund" data-id="${h.id}">Prefiero la devolución</button></div><p class="hint">Mientras esto no se resuelva, no se puede regalar esta ayuda.</p></div>`;
+  if(h.state === "elegida") extra = `<div class="row"><a class="btn primary" href="#canal/${h.id}">Continuar con la ayuda</a></div>`;
+  if(n.kind === "presencial" && ["elegida","indicada"].includes(h.state)) extra += `<div class="row"><button type="button" data-act="cancel" data-id="${h.id}">Ya no puedo ir</button></div>`;
+  return `<p><a href="#espacio">← Mi espacio</a></p><h1 tabindex="-1">${esc(n.title)}</h1>
+    ${stepsBar(h)}
+    <p><span class="state ${stateClass(h)}">${esc(stateLabel(h))}</span> · Referencia <span class="mono">${esc(h.ref)}</span></p>
+    ${nextStep(h)}${memoryCard(h)}${extra}
+    <div class="row"><button type="button" data-act="print">Imprimir o guardar PDF</button>
+    ${can.ok ? `<a class="btn" href="#regalo-nuevo/${h.id}">Regalar este homenaje</a>` : `<span class="hint">${esc(can.why)}</span>`}</div>`;
+};
+function canGift(h){
+  if(h.state === "problema") return {ok:false, why:"No se puede regalar mientras haya algo pendiente de resolver."};
+  if(["elegida","cancelada","devolucion"].includes(h.state)) return {ok:false, why:"Se puede regalar cuando hayas hecho la ayuda."};
+  return {ok:true};
+}
+V["regalo-nuevo"] = (params) => {
+  const h = S.helps.find(x => x.id === params[0]); if(!h) return V.notfound();
+  const can = canGift(h); if(!can.ok) return `<h1 tabindex="-1">No se puede regalar ahora</h1><p>${esc(can.why)}</p><a class="btn" href="#ayuda/${h.id}">Volver</a>`;
+  return `<h1 tabindex="-1">Regalar un homenaje</h1>
+    <p>Regalas un recuerdo de algo que ya has hecho. A la otra persona no se le pide nada: ni dinero, ni cuenta, ni que responda.</p>
+    <form id="gift-form" data-id="${h.id}">
+     <label><input type="checkbox" name="sign"> Firmar con mi nombre</label>
+     <label class="blk" id="sign-wrap" hidden><span>Tu nombre</span><input type="text" name="from" maxlength="40"></label>
+     <h2 style="margin-top:1rem">Lo que verá la otra persona</h2>
+     <div id="gift-preview">${giftPreview(h, "")}</div>
+     <p class="hint">El enlace dura 6 meses y puedes revocarlo cuando quieras. Lo envías tú, por el medio que prefieras. La foto es la del animal ayudado, publicada por la protectora.</p>
+     <button class="primary">Crear enlace del regalo</button>
+    </form>`;
+};
+function giftPreview(h, from){ return memoryCard(h, {from}); }
+V.regalos = () => {
+  const rows = S.gifts.map(g => {
+    const st = giftStatus(g);
+    return `<tr><td>${esc(need(S.helps.find(h => h.id === g.help)?.need || "")?.title || "—")}</td><td>${esc(st)}</td><td>${esc(fmt(g.expires))}</td><td>${g.revoked || st === "Caducado" ? "" : `<button type="button" data-act="revoke" data-id="${g.id}">Revocar</button>`} <a href="#regalo/${g.token}">Abrir como receptor</a></td></tr>`;
+  }).join("");
+  return `<h1 tabindex="-1">Regalos enviados</h1>${rows ? `<table><thead><tr><th>Ayuda</th><th>Estado</th><th>Caduca</th><th>Acciones</th></tr></thead><tbody>${rows}</tbody></table>` : "<p>Aún no has regalado ningún homenaje.</p>"}<p><a href="#espacio">← Mi espacio</a></p>`;
+};
+function giftStatus(g){
+  if(g.revoked) return "Revocado";
+  if(today() >= g.expires) return "Caducado";
+  if(g.saved) return "Guardado por quien lo recibió";
+  if(g.opened) return "Abierto, sin guardar";
+  return "Sin abrir";
+}
+V.regalo = (params) => {
+  const g = S.gifts.find(x => x.token === params[0]);
+  if(!g || g.revoked || today() >= g.expires) return `<h1 tabindex="-1">Este enlace ya no está disponible</h1><p>${g && g.revoked ? "Quien lo envió lo ha retirado." : g ? "Ha caducado." : "No existe."} Si guardaste una copia, sigue siendo tuya.</p>`;
+  if(!g.opened){ g.opened = true; save(); }
+  const h = g.snapshot ? null : S.helps.find(x => x.id === g.help);
+  const text = h ? memoryText(h) : g.kept;
+  const from = g.from || "Alguien";
+  return `<h1 tabindex="-1">Un regalo para ti</h1>
+    ${memoryView(text, need(g.needId), {from:g.from, pet:g.pet})}
+    <p class="hint">Este enlace muestra el estado actual. Si lo guardas, tendrás una copia fija de hoy. Caduca el ${esc(fmt(g.expires))}.</p>
+    <div class="row"><button class="primary" type="button" data-act="keep" data-id="${g.id}">Guardar recuerdo</button><button type="button" data-act="print">Imprimir o PDF</button><a class="btn" href="#inicio">Cerrar</a></div>`;
+};
+V.avisos = () => `<h1 tabindex="-1">Avisos</h1><p class="hint">Correos simulados: no se envía nada.</p>
+  ${S.inbox.length ? S.inbox.map(m => `<section class="card"><p class="hint">Para ${esc(m.to)} · ${esc(fmt(m.day))}</p><h2>${esc(m.subject)}</h2><p>${esc(m.body)}</p><a href="#ayuda/${m.help}">Ver la ayuda</a></section>`).join("") : "<p>Por ahora no tienes avisos.</p>"}`;
+V.privacidad = () => `<h1 tabindex="-1">Privacidad, noticias y borrado</h1>
+  <section class="card"><h2>Noticias del animal que ayudaste</h2>
+  <p>Si das permiso, la protectora podrá contarte qué pasa después con el animal. Pueden ser buenas noticias, como una adopción, o malas, como su fallecimiento. Nunca irán en el asunto del correo ni junto a una propuesta de ayuda.</p>
+  <label><input type="checkbox" id="news" ${S.user.news ? "checked" : ""}> Quiero recibir estas noticias</label>
+  <p class="hint">Puedes retirar el permiso cuando quieras.</p></section>
+  <section class="card"><h2>Tu correo</h2><p>${S.user.email ? esc(S.user.email) : "No has dado ningún correo."}</p></section>
+  <section class="card"><h2>Tu zona</h2><p>${S.user.zone ? esc(PLACES.find(p => p.key === S.user.zone).label) : "Sin zona."}</p>${S.user.zone ? `<button type="button" data-act="zone-clear">Borrar zona</button>` : ""}</section>
+  <section class="card"><h2>Recuperar tu espacio en otro dispositivo</h2><p>En la versión real recibirías un enlace de un solo uso en tu correo. No se simula.</p></section>
+  <a class="btn" href="#borrar">Borrar mi espacio</a>`;
+V.borrar = () => {
+  const pend = S.gifts.filter(g => !g.revoked && !g.saved && today() < g.expires);
+  return `<h1 tabindex="-1">Borrar mi espacio</h1>
+  <p>Se borrarán tu correo, tus ayudas, tu zona y tus enlaces de seguimiento. Antes puedes guardar tus recuerdos.</p>
+  <div class="row"><a class="btn" href="#espacio">Guardar recuerdos antes</a></div>
+  <section class="card"><h2>Regalos que has enviado</h2>
+  ${S.gifts.length ? `<p>${pend.length ? `Tienes <strong>${pend.length}</strong> ${pend.length === 1 ? "regalo que aún no se ha guardado" : "regalos que aún no se han guardado"}. Si borras sin marcar la casilla, dejarán de verse.` : "Todos tus regalos activos ya se han guardado o no hay ninguno pendiente."}</p>
+  <label><input type="checkbox" id="keepgifts"> Mantener los regalos ya enviados, sin mis datos</label>
+  <p class="hint">Si la marcas, los enlaces siguen funcionando con un recuerdo fijo, sin tu nombre ni tu correo. Las copias que otras personas ya guardaron no se pueden retirar.</p>` : "<p>No has enviado regalos.</p>"}
+  </section>
+  <button class="primary" type="button" data-act="erase">Borrar mi espacio</button> <a class="btn" href="#privacidad">Cancelar</a>`;
+};
+V.borrado = () => `<h1 tabindex="-1">Espacio borrado</h1><p>${esc(S.lastErase || "")}</p><a class="btn" href="#inicio">Volver al inicio</a>`;
+
+/* --------- Protectora --------- */
+V.protectora = () => {
+  const unmatched = S.ledger.filter(c => !c.matched);
+  const open = S.helps.filter(h => ["elegida","indicada","recibida"].includes(h.state) && need(h.need).kind !== "dinero");
+  const rows = open.map(h => {
+    const n = need(h.need);
+    const match = S.ledger.find(c => c.matched === h.id);
+    const act = h.state === "recibida"
+      ? `<button type="button" class="primary" data-act="result" data-id="${h.id}">Confirmar resultado</button>`
+      : `<button type="button" class="primary" data-act="received" data-id="${h.id}">${n.kind === "presencial" ? "Confirmar asistencia" : "Confirmar recepción"}</button>`;
+    return `<section class="q ${match ? "" : (n.kind === "dinero" && h.state !== "recibida" ? "warn" : "")}"><h3>${esc(n.title)}</h3>
+      <p>Referencia <strong class="mono">${esc(h.ref)}</strong>${h.amount ? ` · ${h.amount} €` : ""} · ${h.pet ? `En recuerdo de ${esc(h.pet)}` : "Sin nombre"} · ${esc(stateLabel(h))}</p>
+      ${match ? `<p class="note ok">Coincidencia exacta con el cobro de ${match.amount} € (${esc(match.from)}).</p>` : (n.kind === "dinero" && h.state !== "recibida" ? `<p class="note warn">Aún no hay un cobro con esta referencia.</p>` : "")}
+      <div class="row">${act}<button type="button" data-act="problem" data-id="${h.id}">Algo no salió como se esperaba</button></div></section>`;
+  }).join("");
+  const led = unmatched.map(c => {
+    const chk = c.concept ? checkRef(c.concept) : null;
+    let why = "Sin referencia en el concepto.";
+    if(chk && !chk.ok && chk.why === "control") why = `Referencia «${c.concept}» con error: la letra de control no coincide. Revísala a mano con la persona.`;
+    else if(chk && chk.ok) why = "Referencia válida pero sin ayuda pendiente.";
+    const twins = unmatched.filter(x => x !== c && x.amount === c.amount && x.date === c.date && !x.concept && !c.concept).length;
+    if(twins) why += ` Hay otro cobro de ${c.amount} € el mismo día sin referencia: no se puede saber cuál es cuál.`;
+    return `<div class="q warn"><h3>${c.amount} € · ${esc(c.from)}</h3><p class="hint" style="margin:0">Concepto: <span class="mono">${esc(c.concept || "—")}</span> · ${esc(fmt(c.date))}</p><p style="margin:.3rem 0 0">${esc(why)}</p></div>`;
+  }).join("");
+  return `<div class="ops-bar"><h1 tabindex="-1">Panel de protectora</h1><span class="hint" style="color:#fff">Itsasargi · Patas Abiertas · Mendi (demo)</span></div>
+    <div class="kpi"><div><b>${open.length}</b>por confirmar</div><div><b>${unmatched.length}</b>cobros en revisión</div><div><b>${S.helps.filter(h => h.state === "resultado").length}</b>cerradas</div></div>
+    <div class="ops-grid"><section><h2 style="margin-top:1rem">Pendientes de confirmar</h2>${rows || "<p>Nada pendiente.</p>"}</section><section class="ops-side">
+    <h2 style="margin-top:1rem">Cobros sin emparejar (cola de revisión)</h2>
+    ${led || "<p>No hay cobros pendientes.</p>"}
+    <p class="hint">Solo se proponen coincidencias exactas por referencia. Los casos dudosos quedan aquí para revisión humana. Ningún dato bancario se envía a un modelo de IA.</p>
+    <h2>Necesidades publicadas</h2>
+    ${NEEDS.map(n => `<p>${esc(n.title)} · ${S.pause[n.id] ? "Pausada" : "Activa"} <button type="button" data-act="pause" data-id="${n.id}">${S.pause[n.id] ? "Reanudar" : "Pausar"}</button></p>`).join("")}
+    <div class="row"><a class="btn" href="#publicar">Publicar una necesidad (prueba del piloto)</a></div></section></div>`;
+};
+V.problema = (params) => {
+  const h = S.helps.find(x => x.id === params[0]); if(!h) return V.notfound();
+  return `<div class="ops-bar"><span>Panel de protectora</span><a href="#protectora">← Volver</a></div><h1 tabindex="-1">Algo no salió como se esperaba</h1><p class="hint">Esto lo verá la persona. Sé breve.</p>
+  <form id="problem-form" data-id="${h.id}">
+   <label class="blk"><span>Qué ha pasado</span><select name="why"><option>El pienso ya se compró con otros fondos</option><option>No pudimos usar la ayuda a tiempo</option><option>La persona no vino</option><option>Otro motivo</option></select></label>
+   <label class="blk"><span>Qué propones</span><input type="text" name="alt" value="destinarla a la arena de los gatos" maxlength="80"></label>
+   <button class="primary">Enviar a la persona</button>
+  </form><p class="hint">No se redirige ninguna ayuda sin que la persona lo acepte.</p>`;
+};
+V.publicar = () => `<h1 tabindex="-1">Publicar una necesidad</h1>
+  <p class="hint">Prueba del piloto (H20): comparar dos métodos con las mismas fichas y medir el tiempo total hasta publicar, revisión incluida. La IA integrada no está simulada: queda para una prueba posterior.</p>
+  <div class="grid">
+   <section class="card"><h2>A · Texto libre</h2><form id="pub-free"><label class="blk"><span>Describe la necesidad</span><textarea name="t" rows="4"></textarea></label><button>Publicar (simulado)</button></form></section>
+   <section class="card"><h2>B · Plantilla + dictado</h2><p class="hint">Usa el micrófono del teclado del móvil para dictar.</p><form id="pub-tpl">
+    <label class="blk"><span>Qué necesitáis</span><input type="text" name="what" placeholder="Cinco mantas"></label>
+    <label class="blk"><span>Cantidad</span><input type="number" name="qty" min="1"></label>
+    <label class="blk"><span>Para cuándo</span><input type="text" name="when" placeholder="Antes del 20 dic"></label>
+    <label class="blk"><span>Modalidad</span><select name="mode"><option>A distancia</option><option>En persona</option><option>Envío</option></select></label>
+    <label class="blk"><span>Cómo confirmaréis</span><select name="ev"><option>Registro de entrega</option><option>Foto (opcional)</option><option>Asistencia</option></select></label>
+    <button>Publicar (simulado)</button></form></section>
+  </div>
+  <button type="button" data-act="timer-start">Empezar a cronometrar</button>
+  <div>${S.timing.length ? `<h2>Tiempos medidos</h2><ul>${S.timing.map(t => `<li>${esc(t.m)}: ${t.s} s · campos vacíos: ${t.empty}</li>`).join("")}</ul>` : ""}</div>
+  <p><a href="#protectora">← Panel</a></p>`;
+V.coordinacion = () => {
+  const probs = S.helps.filter(h => h.state === "problema");
+  const old = S.helps.filter(h => ["indicada"].includes(h.state)).map(h => ({h, age: today() - (h.doneDay ?? h.day)})).sort((a, b) => b.age - a.age);
+  return `<div class="ops-bar"><h1 tabindex="-1">Coordinación</h1><span class="hint" style="color:#fff">Excepciones y plazos</span></div>
+   <div class="kpi"><div><b>${probs.length}</b>problemas abiertos</div><div><b>${old.filter(o => o.age >= 14).length}</b>más de 14 días</div><div><b>${S.ledger.filter(c => !c.matched).length}</b>cobros sin emparejar</div></div>
+   <div class="ops-grid"><div>
+   <section class="card"><h2>Problemas abiertos</h2>${probs.length ? probs.map(h => `<p>${esc(need(h.need).title)} · ${esc(h.ref)} · ${esc(h.problem.why)}</p>`).join("") : "<p>Ninguno.</p>"}</section>
+   <section class="card"><h2>Ayudas indicadas sin confirmar</h2>${old.length ? old.map(o => `<p>${esc(need(o.h.need).title)} · ${esc(o.h.ref)} · hace ${o.age} días${o.age >= 14 ? " · <strong>supera 14 días</strong>" : ""}</p>`).join("") : "<p>Ninguna.</p>"}<p class="hint">La más antigua indica casos que nadie ha asumido.</p></section>
+   </div><div class="ops-side"><section class="card"><h2>Cobros sin emparejar</h2><p>${S.ledger.filter(c => !c.matched).length} en la cola de las protectoras.</p></section>
+   <section class="card"><h2>Estudio de la UPV/EHU</h2><p>Cuestionario en Microsoft Forms institucional de la EHU: <strong>desactivado</strong> hasta la aprobación ética e institucional. La demo no recoge respuestas. HARI no registra quién participa.</p></section></div></div>`;
+};
+V.pruebas = () => `<h1 tabindex="-1">Atajos de prueba</h1><p class="hint">Para repetir los casos de la matriz. Reinicia antes de cada caso.</p>
+  <div class="row"><button type="button" data-act="seed-ada">Preparar: aportación parcial de 8 € en recuerdo de Ada (indicada)</button></div>
+  <div class="row"><a class="btn" href="#necesidad/pienso">Enlace directo (QR) a «Pienso para una semana»</a><a class="btn" href="#necesidad/mantas">Enlace directo a una ayuda en persona</a></div>
+  <div class="row"><button type="button" data-act="ledger-typo">Añadir cobro con referencia mal copiada</button></div>`;
+V.notfound = () => `<h1 tabindex="-1">Página no encontrada</h1><a class="btn" href="#inicio">Inicio</a>`;
+
+/* ===================== Router ===================== */
+function render(){
+  const raw = (location.hash || "#inicio").slice(1);
+  const [route, ...params] = raw.split("/");
+  const view = V[route] || V.notfound;
+  document.body.classList.toggle("ops", ["protectora","coordinacion","problema","publicar"].includes(route));
+  const pet = (S.helps.find(h => h.pet) || {}).pet; $("#nav-space").textContent = pet ? `El espacio de ${pet}` : "Mi espacio";
+  $("#main").innerHTML = view(params);
+  document.querySelectorAll("nav.main a").forEach(a => a.toggleAttribute("aria-current", false));
+  const navKey = {inicio:"inicio", espacio:"espacio", ayuda:"espacio", regalos:"espacio", privacidad:"espacio", borrar:"espacio", avisos:"avisos"}[route];
+  const cur = navKey && document.querySelector(`nav.main a[data-nav=${navKey}]`); if(cur) cur.setAttribute("aria-current", "page");
+  $("#variant").value = S.variant;
+  $("#clock").textContent = `Fecha simulada: ${fmt(today())}`;
+  const h1 = $("#main h1"); if(h1 && render.moved) h1.focus({preventScroll:false});
+  render.moved = true;
+  document.title = (h1 ? h1.textContent + " · " : "") + "HARI v2";
+  wire();
+}
+function wire(){
+  const hf = $("#help-form");
+  if(hf) hf.addEventListener("change", () => { $("#email-wrap").hidden = hf.follow.value !== "correo"; });
+  const gf = $("#gift-form");
+  if(gf) gf.addEventListener("input", () => { $("#sign-wrap").hidden = !gf.sign.checked; const h = S.helps.find(x => x.id === gf.dataset.id); $("#gift-preview").innerHTML = giftPreview(h, gf.sign.checked ? gf.from.value.trim() : ""); });
+  const nw = $("#news"); if(nw) nw.addEventListener("change", () => { S.user.news = nw.checked; save(); });
+}
+$("#proto-toggle").addEventListener("click", () => { const p = $("#proto"); p.hidden = !p.hidden; $("#proto-toggle").setAttribute("aria-expanded", String(!p.hidden)); });
+window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
+
+/* ===================== Acciones ===================== */
+function newHelp(n, data){
+  S.seq += 1;
+  const h = {id:"a" + S.seq, need:n.id, day:today(), state:"elegida", ref:refCode(S.seq), pet:data.pet || "", amount:n.kind === "dinero" ? (data.amount || n.amount) : null, follow:data.follow, track:token()};
+  S.helps.push(h); save(); return h;
+}
+document.addEventListener("submit", e => {
+  const f = e.target; e.preventDefault();
+  if(f.id === "help-form"){
+    const n = need(f.dataset.need);
+    const follow = f.follow.value;
+    if(!follow){ alertBox("Elige una de las tres opciones para continuar."); f.querySelector("input[name=follow]").focus(); return; }
+    if(follow === "correo"){ const em = f.email.value.trim(); if(!/^\S+@\S+\.\S+$/.test(em)){ alertBox("Escribe un correo válido o elige otra opción."); f.email.focus(); return; } S.user.email = em; S.user.deleted = false; }
+    const amount = f.amount ? Math.max(1, Math.min(maxNeto(n), parseInt(f.amount.value, 10) || n.amount)) : null;
+    const h = newHelp(n, {pet:f.pet.value.trim(), follow, amount});
+    location.hash = "#canal/" + h.id; return;
+  }
+  if(f.id === "zone-form"){
+    const v = f.zone.value.trim();
+    if(/^san sebasti[aá]n$/i.test(v)){ location.hash = "#cerca/ambiguo"; return; }
+    const p = PLACES.find(p => p.match.test(v) || p.cp.test(v));
+    if(!p){ location.hash = "#cerca/desconocido/" + encodeURIComponent(v); return; }
+    S.user.zone = p.key; S.user.zoneSaved = f.remember.checked; save(); location.hash = "#zona"; return;
+  }
+  if(f.id === "add-email"){ const em = f.email.value.trim(); if(!/^\S+@\S+\.\S+$/.test(em)) return alertBox("Correo no válido."); S.user.email = em; const h = S.helps.find(x => x.id === f.dataset.id); h.follow = "correo"; save(); alertBox("Correo añadido. Recibirás los próximos avisos de esta ayuda."); render(); return; }
+  if(f.id === "gift-form"){
+    const h = S.helps.find(x => x.id === f.dataset.id);
+    const g = {id:"g" + (S.gifts.length + 1), help:h.id, needId:h.need, pet:h.pet, token:token(), from:f.sign.checked ? f.from.value.trim() : "", created:today(), expires:today() + 183, opened:false, saved:false, revoked:false};
+    S.gifts.push(g); save(); location.hash = "#regalos"; alertBox("Enlace creado. Envíalo tú por el medio que prefieras."); return;
+  }
+  if(f.id === "problem-form"){
+    const h = S.helps.find(x => x.id === f.dataset.id);
+    h.state = "problema"; h.problem = {why:f.why.value, alt:f.alt.value.trim() || "otra necesidad de la protectora"}; save();
+    notify(h, "Novedades sobre tu ayuda", `${shelter(need(h.need)).name} necesita que elijas qué hacer con tu ayuda.`);
+    save(); location.hash = "#protectora"; return;
+  }
+  if(f.id === "pub-free" || f.id === "pub-tpl"){
+    const secs = S.timerStart ? Math.round((Date.now() - S.timerStart) / 1000) : null;
+    const empty = [...f.querySelectorAll("input,textarea")].filter(i => !i.value.trim()).length;
+    if(secs !== null){ S.timing.push({m:f.id === "pub-free" ? "Texto libre" : "Plantilla + dictado", s:secs, empty}); S.timerStart = null; }
+    save(); alertBox(empty ? `Faltan ${empty} campos. En la versión real no se publicaría sin completarlos.` : "Publicada (simulado)."); render(); return;
+  }
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const a = b.dataset.act, id = b.dataset.id;
+  const h = id ? S.helps.find(x => x.id === id) : null;
+  if(a === "reset"){ if(!confirmBox("¿Reiniciar toda la simulación?")) return; S = fresh(); save(); location.hash = "#inicio"; render(); return; }
+  if(a === "time"){ S.day += +b.dataset.days; save(); render(); return; }
+  if(a === "copy"){ navigator.clipboard?.writeText(b.dataset.text).then(() => alertBox("Copiado."), () => alertBox(b.dataset.text)); return; }
+  if(a === "share"){ if(navigator.share) navigator.share({text:b.dataset.text}).catch(() => {}); else alertBox("Este navegador no permite enviar directamente. Copia el enlace."); return; }
+  if(a === "print"){ window.print(); return; }
+  if(a === "geo"){ alertBox("En la demo no se usa la ubicación del dispositivo. En la versión real se convertiría a municipio en el propio teléfono y no se guardarían coordenadas."); return; }
+  if(a === "zone-pick"){ S.user.zone = b.dataset.key; save(); location.hash = "#zona"; return; }
+  if(a === "zone-clear"){ S.user.zone = ""; S.user.zoneSaved = false; save(); render(); return; }
+  if(a === "did"){
+    h.state = "indicada"; h.doneDay = today();
+    const n = need(h.need);
+    if(n.kind === "dinero"){ const typo = $("#typo")?.checked; const concept = typo ? h.ref.slice(0, -1) + (h.ref.endsWith("A") ? "B" : "A") : h.ref; S.ledger.push({id:"c" + (S.ledger.length + 1), amount:h.amount, concept, date:today(), from:"Bizum ····4455"}); if(!typo) S.ledger[S.ledger.length - 1].matched = h.id; }
+    save(); location.hash = "#hecho/" + h.id; return;
+  }
+  if(a === "received"){ h.state = "recibida"; h.recDay = today(); const n = need(h.need); notify(h, "Tu ayuda ha llegado", memoryText(h).body); save(); render(); return; }
+  if(a === "result"){ h.state = "resultado"; h.resultDay = today(); notify(h, "Hay un resultado de tu ayuda", memoryText(h).body); save(); render(); return; }
+  if(a === "problem"){ location.hash = "#problema/" + h.id; return; }
+  if(a === "accept-alt"){ h.state = "recibida"; h.problem.accepted = true; save(); alertBox(`Has aceptado: ${h.problem.alt}.`); render(); return; }
+  if(a === "refund"){ h.state = "devolucion"; save(); render(); return; }
+  if(a === "cancel"){ h.state = "cancelada"; save(); render(); return; }
+  if(a === "pause"){ S.pause[id] = !S.pause[id]; save(); render(); return; }
+  if(a === "revoke"){ const g = S.gifts.find(x => x.id === id); g.revoked = true; save(); render(); return; }
+  if(a === "keep"){
+    const g = S.gifts.find(x => x.id === id); const hh = S.helps.find(x => x.id === g.help);
+    const text = hh ? memoryText(hh) : g.kept;
+    S.copies.push({day:today(), text, gift:g.id, needId:g.needId, pet:g.pet}); g.saved = true; save(); alertBox("Guardado. Es una copia fija de hoy y es tuya."); render(); return;
+  }
+  if(a === "erase"){
+    const keep = $("#keepgifts")?.checked;
+    const lines = [];
+    S.gifts.forEach(g => {
+      const hh = S.helps.find(x => x.id === g.help);
+      if(g.revoked || today() >= g.expires){ return; }
+      if(keep){ g.kept = hh ? memoryText(hh) : g.kept; g.snapshot = true; g.from = ""; lines.push("un regalo se mantiene como recuerdo fijo, sin tus datos"); }
+      else if(g.saved){ g.revoked = true; lines.push("un regalo ya guardado: la copia de quien lo recibió se conserva; el enlace se revoca"); }
+      else { g.revoked = true; lines.push(`un regalo ${g.opened ? "abierto sin guardar" : "sin abrir"}: el enlace se revoca y deja de verse`); }
+    });
+    S.helps = []; S.inbox = []; S.user = {email:"", zone:"", zoneSaved:false, news:false, deleted:true};
+    S.lastErase = lines.length ? "Regalos: " + lines.join("; ") + "." : "No había regalos activos.";
+    save(); location.hash = "#borrado"; return;
+  }
+  if(a === "seed-ada"){
+    S = fresh(); const n = need("pienso"); const hh = newHelp(n, {pet:"Ada", follow:"correo", amount:8}); S.user.email = "prueba@ejemplo.invalid";
+    hh.state = "indicada"; hh.doneDay = 0; S.ledger.push({id:"c3", amount:8, concept:hh.ref, date:0, from:"Bizum ····4455", matched:hh.id}); save(); location.hash = "#ayuda/" + hh.id; return;
+  }
+  if(a === "ledger-typo"){ S.ledger.push({id:"c" + (S.ledger.length + 1), amount:8, concept:"HA-0007-Q", date:today(), from:"Bizum ····2020"}); save(); alertBox("Añadido a la cola de la protectora."); return; }
+  if(a === "timer-start"){ S.timerStart = Date.now(); save(); alertBox("Cronómetro en marcha. Publica con uno de los dos métodos."); return; }
+});
+document.addEventListener("change", e => { if(e.target.id === "variant"){ S.variant = e.target.value; save(); if((location.hash || "#inicio") === "#inicio") render(); else location.hash = "#inicio"; } });
+function alertBox(msg){ let r = $("#live"); if(!r){ r = document.createElement("div"); r.id = "live"; r.setAttribute("role", "status"); r.className = "note ok"; r.style.cssText = "position:fixed;left:.5rem;right:.5rem;bottom:.5rem;z-index:5;max-width:40rem;margin:auto"; document.body.appendChild(r); } r.textContent = msg; clearTimeout(alertBox.t); alertBox.t = setTimeout(() => { r.remove(); }, 4500); }
+function confirmBox(msg){ return window.confirm(msg); }
+/* ---- Pagos integrados: interfaz de la demo (fuente/pagos-ui.js) ---- */
+/* ===================== Pagos integrados (iteración del 7-12-2026) =====================
+ * Demo estática: el proveedor de pagos y sus webhooks se SIMULAN en el navegador con el mismo núcleo que el servidor
+ * (pagos/nucleo.mjs). No se cobra nada, no se piden ni guardan datos de tarjeta y no se envían correos.
+ * El homenaje solo se activa cuando llega la confirmación simulada del proveedor, nunca por volver a la página. */
+const esDinero = h => need(h.need)?.kind === "dinero";
+const almacen = () => (S.pagos ??= nuevoAlmacen());
+const ahoraDemo = () => dateOf(today()).getTime() + (Date.now() % 86400000);
+const pagoDe = h => h && h.pago ? almacen().pagos[h.pago] : null;
+/** Clave de idempotencia por ayuda e intento: repetir el clic no crea otro pago. */
+const claveDe = (h, n) => `hari-${h.id}-${h.ref}-intento-${n}`;
+const desglose = netoEuros => calcularImporte(Math.round(netoEuros * 100));
+function catalogoDemo(){
+  const c = {};
+  NEEDS.filter(n => n.kind === "dinero").forEach(n => { c[n.id] = {id:n.id, protectora:n.shelter, cuenta:"acct_simulada_" + n.shelter, activa:!S.pause[n.id], tipo:"dinero", objetivoNetoCent:n.goal.total * 100, recaudadoAntesCent:n.goal.raisedBefore * 100}; });
+  return c;
+}
+function maxNeto(n){ if(n.kind !== "dinero" || !n.goal) return Infinity; return Math.floor(restante(almacen(), catalogoDemo()[n.id], ahoraDemo()) / 100); }
+function frase(n){ return n.llega || `a ${shelter(n).name} le llegue íntegramente la ayuda que necesita`; }
+function desgloseHtml(n, d){
+  return `<dl class="desglose"><div><dt>Para ${esc(shelter(n).name)}</dt><dd>${euros(d.neto)}</dd></div><div><dt>Gastos de procesamiento del pago</dt><dd>${euros(d.gastos)}</dd></div><div><dt>Comisión de HARI</dt><dd>${euros(0)}</dd></div><div class="tot"><dt>Total que pagas</dt><dd>${euros(d.total)}</dd></div></dl>`;
+}
+function porQue(n, d){
+  return `<details class="porque"><summary>¿Por qué este importe?</summary>
+    <p>Cuando realizas una aportación económica a través de internet, la entidad que procesa el pago cobra una pequeña comisión por gestionar la transacción de forma segura. En HARI calculamos estos gastos de antemano para que la protectora pueda recibir la cantidad que realmente necesita.</p>
+    ${desgloseHtml(n, d)}
+    <p class="hint">Cálculo de prueba con una tarifa ilustrativa (${esc(TARIFA_PREDETERMINADA.etiqueta)}). Es una estimación: la comisión real depende del tipo de tarjeta y se confirmará cuando el circuito de pago esté validado. Con algunas tarjetas la protectora podría recibir algo menos (por ejemplo, ${euros(netoConTarifa(d.total, TARIFAS.otras))}).</p>
+    <p><a href="#transparencia">Cómo viaja el dinero</a></p></details>`;
+}
+
+/* ---- Estado de la ayuda con pago integrado ---- */
+const _stateLabel = stateLabel, _stateClass = stateClass, _canGift = canGift, _memoryText = memoryText, _costTag = costTag, _contributors = contributors, _stepsBar = stepsBar, _nextStep = nextStep;
+stateLabel = h => {
+  if(!esDinero(h)) return _stateLabel(h);
+  const p = pagoDe(h);
+  if(h.state === "elegida") return !p ? "Pendiente de pago" : {pendiente:"Pago en confirmación", fallido:"Pago no completado", cancelado:"Pago cancelado"}[p.estado] || "Pendiente de pago";
+  if(h.state === "pagada") return p?.estado === "disputado" ? "Pago en revisión por el banco" : p?.transferido ? "Pago confirmado · transferido a la protectora" : "Pago confirmado";
+  if(h.state === "devolucion" && p?.estado === "reembolsado") return "Aportación devuelta";
+  return _stateLabel(h);
+};
+stateClass = h => esDinero(h) && h.state === "pagada" ? (pagoDe(h)?.estado === "disputado" ? "bad" : "ok") : _stateClass(h);
+canGift = h => {
+  if(!esDinero(h)) return _canGift(h);
+  if(h.state === "pagada" && pagoDe(h)?.estado === "disputado") return {ok:false, why:"No se puede regalar mientras el banco revisa el pago."};
+  if(["pagada","resultado"].includes(h.state)) return {ok:true};
+  if(h.state === "problema") return _canGift(h);
+  if(h.state === "devolucion") return {ok:false, why:"Esta aportación se ha devuelto."};
+  return {ok:false, why:"Se puede regalar cuando el pago esté confirmado."};
+};
+costTag = n => n.kind === "dinero" ? `<span class="tag money">${euros(desglose(n.amount).total)}</span>` : _costTag(n);
+contributors = h => _contributors(h) + S.helps.filter(x => x.need === h.need && x.state === "pagada").length;
+raised = n => !n.goal ? 0 : n.goal.raisedBefore + (S.helps.filter(h => h.need === n.id && !h.pago && ["recibida","resultado"].includes(h.state)).reduce((a, h) => a + (h.amount || 0), 0)) + recaudado(almacen(), n.id) / 100;
+stepsBar = h => {
+  if(!esDinero(h)) return _stepsBar(h);
+  const p = pagoDe(h), lab = ["Pago confirmado", "Transferido a la protectora", "Resultado"];
+  if(["problema","devolucion"].includes(h.state) || p?.estado === "disputado") return `<ol class="steps" aria-label="Estado"><li class="on">${lab[0]}</li><li class="bad">${p?.estado === "disputado" ? "En revisión por el banco" : h.state === "devolucion" ? "Aportación devuelta" : "Algo no salió como se esperaba"}</li><li>${lab[2]}</li></ol>`;
+  const idx = h.state === "resultado" ? 2 : h.state === "pagada" ? (p?.transferido ? 1 : 0) : -1;
+  return `<ol class="steps" aria-label="Estado de la ayuda">${lab.map((l, i) => `<li class="${i <= idx ? "on" : ""}"${i === idx ? ' aria-current="step"' : ""}>${l}</li>`).join("")}</ol>`;
+};
+nextStep = h => {
+  if(!esDinero(h)) return _nextStep(h);
+  const p = pagoDe(h), sh = shelter(need(h.need)).name;
+  let t = "";
+  if(h.state === "elegida") t = p?.estado === "pendiente" ? "Estamos esperando la confirmación del proveedor de pagos. No tienes que hacer nada más." : "Te falta completar el pago.";
+  else if(h.state === "pagada") t = p?.estado === "disputado" ? "El banco está revisando el pago. Te avisaremos cuando se resuelva." : `El pago está confirmado. Falta que ${sh} use la ayuda y lo confirme: te lo contaremos.`;
+  else return _nextStep(h);
+  return `<div class="next"><strong>Próximo paso</strong>${esc(t)}</div>`;
+};
+memoryText = h => {
+  if(!esDinero(h) || ["resultado","problema"].includes(h.state)) return _memoryText(h);
+  const n = need(h.need), sh = shelter(n).name, pet = h.pet, p = pagoDe(h);
+  const deed = n.deed.replace(/aportaste \d+ €/, `aportaste ${h.amount} €`);
+  const lead = pet ? `En recuerdo de ${pet}, ${deed}` : cap(deed);
+  const total = p ? ` (${euros(p.total)} con los gastos del pago)` : "";
+  if(h.state === "pagada" && p?.estado !== "disputado"){
+    const head = pet ? `Gracias a ${pet}, algo bueno se ha hecho posible.` : "Algo bueno se ha hecho posible.";
+    const where = p?.transferido ? `ya está en la cuenta de ${sh}` : `va directamente a la cuenta de ${sh}`;
+    return {kind:"posible", head, body:`${lead}${total}. El pago está confirmado y el dinero ${where}. Cuando ${n.id === "pienso" ? "llegue el pienso" : "haya un resultado"}, ${h.follow === "terminar" ? "la protectora lo confirmará" : "te lo contamos"}.`, foot:`Pago confirmado por el proveedor de pagos el ${fmt(h.payDay ?? h.day)}.`};
+  }
+  let status = "";
+  if(h.state === "pagada") status = "El banco está revisando este pago. Mientras tanto, el homenaje queda en pausa.";
+  else if(h.state === "devolucion") status = p?.estado === "reembolsado" ? `Se ha devuelto tu aportación de ${euros(p.total)} a tu medio de pago (simulado).` : "Has pedido la devolución. Se está tramitando con el proveedor de pagos.";
+  else if(!p) status = "Aún no has completado el pago.";
+  else status = {pendiente:"Estamos esperando la confirmación del pago.", fallido:"El pago no se completó. No se ha cobrado nada.", cancelado:"El pago se canceló. No se ha cobrado nada."}[p.estado] || "";
+  return {kind:"gesto", head:"Recuerdo de tu gesto", body:`${lead}. ${status}`, foot:""};
+};
+
+/* ---- Proveedor y webhooks simulados ---- */
+function programar(ev, ms){
+  if(S.entrega === "retener"){ (S.retenidos ??= []).push(ev); save(); return; }
+  setTimeout(() => entregar(ev), ms);
+}
+function entregar(ev){
+  const r = aplicarEvento(almacen(), ev, ahoraDemo());
+  const h = S.helps.find(x => x.pago && almacen().pagos[x.pago] && (x.pago === ev.pago || almacen().pagos[x.pago].intento === ev.intento));
+  if(h) sincronizar(h, r.efectos);
+  S.ultimoEvento = ev; save();
+  const route = (location.hash || "").slice(1).split("/")[0];
+  if(["pago","hecho","ayuda","espacio","protectora","coordinacion","inicio","avisos","necesidad"].includes(route)) render();
+  return r;
+}
+function sincronizar(h, efectos){
+  const p = pagoDe(h); if(!p) return;
+  if(p.estado === "confirmado" && h.state === "elegida"){ h.state = "pagada"; h.payDay = today(); }
+  if(p.estado === "reembolsado" && !["devolucion"].includes(h.state)){ h.state = "devolucion"; }
+  for(const e of efectos){
+    if(e === "enviar_correo") notify(h, "Tu aportación está confirmada", memoryText(h).body);
+    if(e === "aviso_protectora") (S.avisosProtectora ??= []).unshift({day:today(), help:h.id, text:p.estado === "reembolsado" ? "Aportación devuelta" : p.estado === "disputado" ? "Pago en revisión por el banco" : "Nueva aportación confirmada"});
+    if(e === "avisar_persona") notify(h, "Se ha devuelto tu aportación", memoryText(h).body);
+  }
+}
+function evento(tipo, p, datos){ S.evSeq = (S.evSeq || 0) + 1; return {id:`evt_sim_${S.evSeq}`, tipo, intento:p.intento, ...(datos ? {datos} : {})}; }
+function pagar(h, caso, metodo){
+  const n = need(h.need), p0 = pagoDe(h);
+  if(p0 && p0.estado === "pendiente"){ location.hash = "#pago/" + h.id; return true; }
+  if(p0 && ["confirmado","disputado","reembolsado"].includes(p0.estado)){ location.hash = "#ayuda/" + h.id; return true; }
+  h.intentos = h.intentos || [];
+  let p;
+  try{ p = crearIntencion(almacen(), catalogoDemo(), {necesidadId:n.id, netoCent:h.amount * 100, clave:claveDe(h, h.intentos.length + 1), seguimiento:h.follow, homenaje:h.pet, autorizaMapa:false, prueba:true}, ahoraDemo()).pago; }
+  catch(e){ alertBox(e.codigo === "sobrefinanciacion" ? (e.restante > 0 ? `Ahora solo faltan ${euros(e.restante)} para la protectora. Cambia el importe o elige otra ayuda.` : "Ya hay pagos en curso por lo que falta de esta ayuda. Prueba en unos minutos o elige otra.") : e.message); return false; }
+  if(!p.intento) vincularIntento(almacen(), p.id, "pi_sim_" + p.id);
+  h.pago = p.id; h.intentos.push(p.id); h.metodo = metodo;
+  (S.proveedor ??= {})[p.intento] = caso === "rechazada" ? "fallido" : caso === "lento" ? "confirmado" : caso === "3ds" ? "pendiente" : "confirmado";
+  save(); location.hash = "#pago/" + h.id;
+  if(caso === "exito") programar(evento("pago.confirmado", p, {total:p.total}), 1200);
+  if(caso === "rechazada") programar(evento("pago.fallido", p, {motivo:"tarjeta_rechazada"}), 900);
+  if(caso === "lento"){ (S.retenidos ??= []).push(evento("pago.confirmado", p, {total:p.total})); save(); }
+  if(caso === "3ds"){ entregar(evento("pago.requiere_accion", p)); setTimeout(() => banco(h, p), 200); }
+  return true;
+}
+function banco(h, p){
+  const d = document.createElement("div"); d.className = "modal-bg"; d.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="bk-t"><p class="sim-banner">Simulación</p><h2 id="bk-t">Tu banco te pide confirmar el pago</h2><p>Importe: <strong>${euros(p.total)}</strong>. En un pago real lo confirmarías en la aplicación de tu banco.</p><div class="row"><button type="button" class="primary" data-bk="ok">Confirmar</button><button type="button" data-bk="no">Cancelar</button></div></div>`;
+  document.body.appendChild(d); d.querySelector("[data-bk=ok]").focus();
+  const cerrar = ok => { d.remove(); document.removeEventListener("keydown", esc_); (S.proveedor ??= {})[p.intento] = ok ? "confirmado" : "fallido"; save(); programar(ok ? evento("pago.confirmado", p, {total:p.total}) : evento("pago.fallido", p, {motivo:"autenticacion_cancelada"}), 600); };
+  const esc_ = e => { if(e.key === "Escape") cerrar(false); };
+  document.addEventListener("keydown", esc_);
+  d.addEventListener("click", e => { const b = e.target.closest("[data-bk]"); if(b) cerrar(b.dataset.bk === "ok"); });
+}
+function transferencias(){
+  for(const h of S.helps.filter(esDinero)){
+    const p = pagoDe(h);
+    if(p && p.estado === "confirmado" && !p.transferido && today() - (h.payDay ?? 0) >= 2) entregar(evento("transferencia.hecha", p));
+  }
+}
+
+/* ---- Vistas ---- */
+const _necesidad = V.necesidad, _ayudar = V.ayudar, _canal = V.canal, _hecho = V.hecho, _protectora = V.protectora, _coordinacion = V.coordinacion, _pruebas = V.pruebas, _ayuda = V.ayuda;
+V.necesidad = params => {
+  const n = need(params[0]); let html = _necesidad(params);
+  if(!n || n.kind !== "dinero") return html;
+  const d = desglose(n.amount);
+  const block = `<div class="importe"><p class="imp-total">${euros(d.total)}</p><p>Queremos que ${esc(frase(n))}. Por eso, este importe incluye los gastos asociados al procesamiento del pago.</p>${porQue(n, d)}</div>`;
+  html = html.replace(`Aporta ${n.amount} € para`, `Aporta ${n.amount} € (${euros(d.total)} con los gastos del pago) para`);
+  html = html.replace(/(<p class="why">[\s\S]*?<\/p>)/, `$1${block}`);
+  html = html.replace("y después vas al canal de " + esc(shelter(n).name) + ". HARI no toca el dinero.", `y pagas aquí mismo, con tarjeta o con el monedero de tu móvil. El dinero va directamente a la cuenta de ${esc(shelter(n).name)}: HARI no lo custodia.`);
+  return html;
+};
+V.ayudar = params => {
+  const n = need(params[0]); if(!n || n.kind !== "dinero" || !viable(n)) return _ayudar(params);
+  const max = maxNeto(n);
+  if(max < 1) return `<p><a href="#necesidad/${n.id}">← Volver a la ayuda</a></p><h1 tabindex="-1">${esc(title(n))}</h1><div class="note warn" role="status">Ahora mismo hay pagos en curso por lo que falta de esta ayuda. Prueba en unos minutos o <a href="#a-mi-manera">elige otra</a>.</div>`;
+  const val = Math.min(n.amount, max), d = desglose(val);
+  return _ayudar(params)
+    .replace(`Elígelo antes de ir a ${esc(shelter(n).name)}. Nada de esto garantiza que la protectora la haya recibido: eso solo lo confirma ella.`, "Elígelo antes de pagar. El pago lo confirma el proveedor de pagos; el uso de la ayuda lo confirma la protectora.")
+    .replace(/<label class="blk"><span>Importe \(€\)<\/span><input type="number" name="amount" min="1" max="\d+" step="1" value="\d+">/, `<label class="blk"><span>Importe para la protectora (€)</span><input type="number" name="amount" min="1" max="${max}" step="1" value="${val}" aria-describedby="total-live">`)
+    .replace(/(name="amount"[^>]*>)(<\/label>)/, `$1$2<p id="total-live" class="total-live" aria-live="polite">${totalLive(val)}</p>`)
+    .replace('<button class="primary">Continuar</button>', '<button class="primary">Continuar al pago</button>');
+};
+function totalLive(v){ if(!(v >= 1)) return "Escribe un importe de 1 € o más."; const d = desglose(v); return `Pagarás <strong>${euros(d.total)}</strong>: ${euros(d.neto)} para la protectora y ${euros(d.gastos)} de gastos de procesamiento del pago.`; }
+V.canal = params => {
+  const h = S.helps.find(x => x.id === params[0]);
+  if(!h || !esDinero(h)) return _canal(params);
+  const p = pagoDe(h); if(p && ["confirmado","disputado","reembolsado"].includes(p.estado)) return V.ayuda([h.id]);
+  if(p && p.estado === "pendiente") return V.pago([h.id]);
+  const n = need(h.need), d = desglose(h.amount);
+  return `<p class="sim-banner">Simulación: no se cobra nada ni se piden datos reales</p>
+    <h1 tabindex="-1">Tu aportación</h1>
+    <section class="card resumen"><p class="hint" style="margin:0">${esc(title(n))} · ${esc(shelter(n).name)}${h.pet ? ` · en recuerdo de ${esc(h.pet)}` : ""}</p>${desgloseHtml(n, d)}<p class="hint">Queremos que ${esc(frase(n))}. Por eso, este importe incluye los gastos asociados al procesamiento del pago. <a href="#transparencia">Cómo viaja el dinero</a></p></section>
+    ${p && ["fallido","cancelado"].includes(p.estado) ? `<div class="note warn" role="status">El intento anterior no se completó. No se ha cobrado nada. Puedes intentarlo de nuevo.</div>` : ""}
+    <form id="pay-form" class="card" data-id="${h.id}">
+      <h2>Cómo quieres pagar</h2>
+      <div class="wallets"><button type="button" class="wallet" data-act="wallet" data-id="${h.id}" data-w="apple">Pagar con Apple Pay</button><button type="button" class="wallet" data-act="wallet" data-id="${h.id}" data-w="google">Pagar con Google Pay</button></div>
+      <p class="hint">Solo aparecen si tu dispositivo los admite. Aquí se simulan.</p>
+      <p class="or">o con tarjeta</p>
+      <label class="blk"><span>Número de tarjeta</span><input name="num" inputmode="numeric" autocomplete="off" value="4242 4242 4242 4242"></label>
+      <div class="dos"><label class="blk"><span>Caducidad</span><input name="exp" autocomplete="off" value="12/30"></label><label class="blk"><span>CVC</span><input name="cvc" inputmode="numeric" autocomplete="off" value="123"></label></div>
+      <p class="hint">En la plataforma real, estos campos los muestra el proveedor de pagos dentro de esta página: HARI no ve ni guarda los datos de tu tarjeta. En esta demo no se guardan.</p>
+      <fieldset class="sim"><legend>Resultado simulado (solo en la demo)</legend>
+        <select name="caso" aria-label="Resultado simulado"><option value="exito">El pago sale bien</option><option value="rechazada">La tarjeta se rechaza</option><option value="3ds">El banco pide confirmar</option><option value="lento">El proveedor tarda en confirmar</option></select>
+        <p class="hint">También vale con tarjetas de prueba: 4242… sale bien · 4000 0000 0000 0002 se rechaza · 4000 0025 0000 3155 pide confirmar.</p></fieldset>
+      <button class="primary" id="pay-btn">Pagar ${euros(d.total)}</button>
+    </form>
+    <p class="hint">El homenaje se activa cuando el proveedor de pagos confirma el cobro, no al volver a esta página. <a href="#ayuda/${h.id}">Lo haré más tarde</a></p>`;
+};
+V.pago = params => {
+  const h = S.helps.find(x => x.id === params[0]); if(!h || !esDinero(h)) return V.notfound();
+  const p = pagoDe(h); if(!p) return V.canal([h.id]);
+  if(h.state !== "elegida") return V.hecho([h.id]);
+  if(p.estado === "pendiente"){
+    const ret = (S.retenidos || []).some(e => e.intento === p.intento);
+    return `<h1 tabindex="-1">Estamos confirmando tu pago</h1><div class="note" role="status" aria-live="polite"><p><span class="spin" aria-hidden="true"></span>Esperando la confirmación del proveedor de pagos (${euros(p.total)}).</p><p class="hint">Puedes cerrar esta página. El homenaje se activa en cuanto llegue la confirmación y te lo contamos en Mi espacio${h.follow === "correo" ? " y por correo" : ""}.</p></div>
+      ${ret ? `<p class="hint">Simulación: la confirmación está retenida. Ábrela en <strong>Prototipo › Entregar confirmaciones retenidas</strong>.</p>` : ""}
+      <div class="row"><a class="btn" href="#ayuda/${h.id}">Ver la ayuda</a><a class="btn" href="#inicio">Volver al inicio</a></div>`;
+  }
+  const motivo = {tarjeta_rechazada:"Tu banco ha rechazado la tarjeta.", autenticacion_cancelada:"No se confirmó el pago en el banco."}[p.motivoFallo] || "";
+  return `<h1 tabindex="-1">El pago no se ha completado</h1><div class="note warn" role="status"><p>${esc(motivo)} No se ha cobrado nada.</p></div>
+    <div class="row"><a class="btn primary" href="#canal/${h.id}">Intentarlo de nuevo</a><a class="btn" href="#necesidad/${h.need}">Volver a la ayuda</a></div>`;
+};
+V.hecho = params => {
+  const h = S.helps.find(x => x.id === params[0]);
+  if(h && esDinero(h) && h.state === "elegida") return V.pago([h.id]);
+  const html = _hecho(params);
+  if(!h || !esDinero(h)) return html;
+  return html.replace("La protectora recibirá tu ayuda igualmente.", "El pago está confirmado: la protectora recibe tu ayuda igualmente.").replace("cuando " + esc(shelter(need(h.need)).name) + " confirme algo.", "cuando " + esc(shelter(need(h.need)).name) + " confirme el resultado.");
+};
+V.ayuda = params => {
+  const h = S.helps.find(x => x.id === params[0]); let html = _ayuda(params);
+  if(!h || !esDinero(h)) return html;
+  if(h.state === "elegida") html = html.replace(`<a class="btn primary" href="#canal/${h.id}">Continuar con la ayuda</a>`, pagoDe(h)?.estado === "pendiente" ? `<a class="btn primary" href="#pago/${h.id}">Ver el estado del pago</a>` : `<a class="btn primary" href="#canal/${h.id}">Completar el pago</a>`);
+  const p = pagoDe(h);
+  if(p) html = html.replace(/(Referencia <span class="mono">[^<]*<\/span>)/, `$1 · ${euros(p.total)} (${euros(p.neto)} para la protectora)`);
+  return html;
+};
+V.transparencia = () => `<p><a href="javascript:history.back()">← Volver</a></p><h1 tabindex="-1">Cómo viaja el dinero</h1>
+  <ol class="viaje"><li><strong>Tú pagas en HARI</strong>, con tarjeta o con el monedero de tu móvil. Ves el total desde el principio.</li>
+  <li><strong>El proveedor de pagos</strong> procesa el cobro de forma segura y cobra una pequeña comisión. Ya está incluida en el total.</li>
+  <li><strong>El dinero va directamente a la cuenta de la protectora</strong> en el proveedor. HARI no lo recibe ni lo guarda.</li>
+  <li><strong>La protectora lo transfiere a su banco</strong> y lo usa para la necesidad publicada.</li>
+  <li><strong>La protectora confirma el resultado</strong> y te lo contamos.</li></ol>
+  <section class="card"><h2>Lo que cobra HARI</h2><p><strong>0 €</strong> durante el piloto. HARI no añade ninguna comisión propia.</p></section>
+  <section class="card"><h2>Los gastos del pago</h2><p>Se calculan de antemano con la tarifa del proveedor para que la protectora reciba lo que necesita. Son una estimación: la comisión real depende del tipo de tarjeta. Si se devuelve una aportación o el banco abre una reclamación, el proveedor puede no devolver su comisión. Cómo se reparte ese coste está pendiente de decidir.</p></section>
+  <section class="card"><h2>Pago, transferencia y ayuda no son lo mismo</h2><p><strong>Pago confirmado</strong>: el proveedor ha cobrado tu aportación. <strong>Transferido</strong>: el dinero ha llegado al banco de la protectora. <strong>Resultado</strong>: la protectora ha usado la ayuda y lo ha confirmado.</p></section>
+  <section class="card"><h2>Quién procesa el pago</h2><p>En esta demo, nadie: los pagos son simulados. En la plataforma real, un proveedor de pagos autorizado, que se identificará aquí con su nombre legal antes de activar cobros reales.</p></section>`;
+V.protectora = () => {
+  let html = _protectora();
+  const pagadas = S.helps.filter(h => esDinero(h) && ["pagada","problema"].includes(h.state));
+  const rows = pagadas.map(h => {
+    const n = need(h.need), p = pagoDe(h);
+    const acc = h.state === "problema" ? `<p class="hint">Esperando la elección de la persona.</p>` : p.estado === "disputado" ? `<p class="note warn">El banco está revisando este pago. No hace falta que hagas nada ahora.</p>` : `<div class="row"><button type="button" class="primary" data-act="result" data-id="${h.id}">Confirmar resultado</button><button type="button" data-act="problem" data-id="${h.id}">Algo no salió como se esperaba</button></div>`;
+    return `<section class="q"><h3>${esc(n.title)}</h3><p>Referencia <strong class="mono">${esc(h.ref)}</strong> · ${euros(p.neto)} para vosotros (estimado) · ${h.pet ? `En recuerdo de ${esc(h.pet)}` : "Sin nombre"}</p>
+      <p class="note ok">Pago confirmado por el proveedor el ${esc(fmt(h.payDay ?? h.day))} · ${p.transferido ? "transferido a vuestra cuenta bancaria" : "pendiente de transferir a vuestro banco"} · conciliado automáticamente.</p>${acc}</section>`;
+  }).join("");
+  const sec = `<section><h2 style="margin-top:1rem">Aportaciones con pago integrado</h2><p class="hint">No hay que confirmar la recepción: el proveedor de pagos la confirma. Solo falta confirmar el resultado cuando uséis la ayuda.</p>${rows || "<p>Ninguna aportación por confirmar.</p>"}</section>`;
+  html = html.replace('<div class="ops-grid"><section>', `<div class="ops-grid"><section>${sec}`);
+  return html.replace("Cobros sin emparejar (cola de revisión)", "Cobros por otros canales (Bizum, transferencia) · cola de revisión");
+};
+V.coordinacion = () => {
+  const alm = almacen(), ps = Object.values(alm.pagos), c = e => ps.filter(p => p.estado === e).length, reg = alm.registro, rc = r => reg.filter(x => x.resultado === r).length;
+  const prov = Object.entries(S.proveedor || {}).filter(([, e]) => e !== "pendiente").map(([intento, estado]) => ({intento, estado, total:ps.find(p => p.intento === intento)?.total}));
+  const conc = conciliar(alm, prov.map(x => ({...x, estado:x.estado === "confirmado" ? (ps.find(p => p.intento === x.intento)?.estado === "reembolsado" ? "reembolsado" : ps.find(p => p.intento === x.intento)?.estado === "disputado" ? "disputado" : "confirmado") : x.estado})));
+  const ef = {}; alm.efectos.forEach(e => { ef[e.tipo] = (ef[e.tipo] || 0) + 1; });
+  const nombres = {activar_homenaje:"Activar homenaje", generar_video:"Generar vídeo (no incluido en este prototipo)", enviar_correo:"Correo (simulado en Avisos)", mapa_publico:"Mapa público (no incluido; solo con permiso)", actualizar_necesidad:"Actualizar la necesidad", aviso_protectora:"Aviso a la protectora", avisar_persona:"Aviso a la persona"};
+  const card = `<section class="card"><h2>Pagos integrados · modo prueba</h2>
+    <p>Confirmados: ${c("confirmado")} · pendientes: ${c("pendiente")} · no completados: ${c("fallido") + c("cancelado")} · devueltos: ${c("reembolsado")} · en revisión por el banco: ${c("disputado")}.</p>
+    <p>Avisos del proveedor: aplicados ${rc("aplicado")} · repetidos e ignorados ${rc("duplicado")} · fuera de orden o sin efecto ${rc("ignorado")}.</p>
+    ${Object.keys(ef).length ? `<ul>${Object.entries(ef).map(([k, v]) => `<li>${esc(nombres[k] || k)}: ${v}</li>`).join("")}</ul><p class="hint">Cada efecto se ejecuta una sola vez por pago, aunque el aviso del proveedor llegue repetido.</p>` : ""}
+    <p>Conciliación con el proveedor (simulada): <strong>${conc.ok ? "sin diferencias" : conc.diferencias.length + " diferencias para revisar"}</strong>.</p>
+    <div class="row"><button type="button" data-act="recuperar">Consultar al proveedor los pagos sin confirmar</button></div>
+    <p class="hint">Comisión de HARI: 0 € durante el piloto. Ningún pago es real: el proveedor está simulado y no se envían correos.</p></section>`;
+  return _coordinacion().replace('<div class="ops-side">', `<div class="ops-side">${card}`);
+};
+V.pruebas = () => _pruebas() + `<h2>Pagos integrados (simulados)</h2>
+  <div class="row"><button type="button" data-act="sim-entregar">Entregar confirmaciones retenidas (${(S.retenidos || []).length})</button><button type="button" data-act="sim-duplicado">Reenviar la última confirmación (duplicado)</button></div>
+  <div class="row"><button type="button" data-act="sim-disputa">Simular que el banco revisa el último pago</button><button type="button" data-act="sim-disputa-fin">Cerrar la revisión a favor de la protectora</button></div>
+  <div class="row"><button type="button" data-act="sim-carrera">Dos personas pagan a la vez lo que falta de la arena</button></div>`;
+
+/* ---- Acciones ---- */
+document.addEventListener("input", e => { if(e.target.name === "amount" && e.target.closest("#help-form")){ const out = $("#total-live"); if(out) out.innerHTML = totalLive(parseInt(e.target.value, 10)); } });
+document.addEventListener("submit", e => {
+  const f = e.target;
+  if(f.id === "pay-form"){ e.preventDefault(); e.stopImmediatePropagation(); const btn = $("#pay-btn"); if(btn.disabled) return; btn.disabled = true;
+    const num = f.num.value.replace(/\s/g, ""), porTarjeta = {"4000000000000002":"rechazada", "4000002500003155":"3ds"}[num];
+    const ok = pagar(S.helps.find(x => x.id === f.dataset.id), porTarjeta || f.caso.value, "tarjeta"); f.num.value = ""; f.cvc.value = ""; if(!ok) btn.disabled = false; return; }
+  if(f.id === "help-form"){ const n = need(f.dataset.need); if(n && n.kind === "dinero"){ const v = parseInt(f.amount.value, 10); if(!(v >= 1) || v > maxNeto(n)){ e.preventDefault(); e.stopImmediatePropagation(); alertBox(`Elige un importe entre 1 y ${maxNeto(n)} €.`); f.amount.focus(); } } }
+}, true);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const a = b.dataset.act, h = b.dataset.id ? S.helps.find(x => x.id === b.dataset.id) : null;
+  const money = h && esDinero(h);
+  const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+  if(a === "wallet"){ stop(); pagar(h, "exito", b.dataset.w); return; }
+  if(a === "accept-alt" && money){ stop(); h.state = "pagada"; h.problem.accepted = true; save(); alertBox(`Has aceptado: ${h.problem.alt}.`); render(); return; }
+  if(a === "refund" && money){ stop(); const p = pagoDe(h); h.state = "devolucion"; (S.proveedor ??= {})[p.intento] = "reembolsado"; save(); programar(evento("reembolso.hecho", p), 800); alertBox("Devolución solicitada al proveedor de pagos (simulado)."); render(); return; }
+  if(a === "result" && money && h.state !== "pagada"){ stop(); return; }
+  if(a === "seed-ada"){ stop(); S = fresh(); const n = need("pienso"); const hh = newHelp(n, {pet:"Ada", follow:"correo", amount:8}); S.user.email = "prueba@ejemplo.invalid";
+    const p = crearIntencion(almacen(), catalogoDemo(), {necesidadId:"pienso", netoCent:800, clave:claveDe(hh, 1), seguimiento:"correo", homenaje:"Ada", prueba:true}, ahoraDemo()).pago;
+    vincularIntento(almacen(), p.id, "pi_sim_" + p.id); hh.pago = p.id; hh.intentos = [p.id]; (S.proveedor ??= {})[p.intento] = "confirmado";
+    entregar(evento("pago.confirmado", p, {total:p.total})); save(); location.hash = "#ayuda/" + hh.id; return; }
+  if(a === "sim-entregar"){ stop(); const q = S.retenidos || []; S.retenidos = []; save(); q.forEach(ev => entregar(ev)); alertBox(q.length ? `${q.length} confirmaciones entregadas.` : "No había confirmaciones retenidas."); render(); return; }
+  if(a === "sim-duplicado"){ stop(); if(!S.ultimoEvento) return alertBox("Aún no hay ninguna confirmación."); const r = entregar(S.ultimoEvento); alertBox(r.duplicado ? "Aviso repetido recibido e ignorado: no se ha duplicado nada." : "Aplicado."); return; }
+  if(a === "sim-disputa" || a === "sim-disputa-fin"){ stop(); const hh = [...S.helps].reverse().find(x => esDinero(x) && pagoDe(x) && ["confirmado","disputado"].includes(pagoDe(x).estado)); if(!hh) return alertBox("No hay pagos confirmados."); const r = entregar(a === "sim-disputa" ? evento("disputa.abierta", pagoDe(hh)) : evento("disputa.cerrada", pagoDe(hh), {resultado:"ganada"})); alertBox(r.aplicado ? "Hecho." : "No aplica en este estado."); return; }
+  if(a === "sim-carrera"){ stop(); S = fresh(); const n = need("arena"); const h1 = newHelp(n, {follow:"terminar", amount:12}), h2 = newHelp(n, {follow:"terminar", amount:12});
+    pagar(h1, "lento", "tarjeta"); pagar(h2, "exito", "tarjeta"); const ok2 = !!h2.pago; save(); location.hash = "#coordinacion";
+    alertBox(ok2 ? "Se han aceptado los dos pagos (no debería pasar)." : "Solo se ha aceptado el primer pago: el segundo habría superado el objetivo."); return; }
+  if(a === "recuperar"){ stop(); let k = 0; for(const id of pendientesDeRecuperar(almacen(), ahoraDemo() + RESERVA_MS)){ const p = almacen().pagos[id]; const est = (S.proveedor || {})[p.intento]; if(est && est !== "pendiente"){ const r = recuperar(almacen(), id, est, ahoraDemo()); const hh = S.helps.find(x => x.pago === id); if(hh) sincronizar(hh, r.efectos); if(r.aplicado) k++; } } S.retenidos = []; save(); alertBox(k ? `${k} pagos actualizados con el estado del proveedor.` : "No había pagos que actualizar."); render(); return; }
+}, true);
+document.addEventListener("click", e => { const b = e.target.closest("[data-act=time]"); if(b) setTimeout(() => { transferencias(); render(); }, 0); });
+document.addEventListener("change", e => { if(e.target.id === "entrega"){ S.entrega = e.target.value; save(); } });
+const _render = render;
+render = () => { _render(); const sel = $("#entrega"); if(sel) sel.value = S.entrega || "auto"; };
+
+render.moved = false;
+render();
+</script>
+</body>
+</html>
