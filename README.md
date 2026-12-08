@@ -4,7 +4,7 @@ Prototipo de diseño con **datos ficticios**. **Los pagos son simulados: no se c
 
 - Abrir: https://javiazkona.github.io/hari-demo/
 - Las protectoras, los animales y las necesidades son inventados.
-- No lleva fotos: las fotos provisionales del prototipo no tienen licencia documentada.
-- Solo contiene la versión compilada (`index.html`). El código está en un repositorio privado.
+- Fotos: las originales de Ada y Oker, autorizadas por Javi para las demos públicas (7-12-2026); el resto son fotos provisionales del prototipo, cuyo uso en la demo pública decidió Javi el 7-12-2026.
+- Solo contiene la versión compilada (`index.html`, con `noindex` para buscadores). El código está en un repositorio privado.
 
-Versión: rama `pagos/integrados-2026-12-07`, commit `ccda4a2`.
+Versión: rama `restauracion/identidad-2026-12-07`, commit `64e124f` (código `d5295e7`).
