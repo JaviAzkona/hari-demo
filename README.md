@@ -7,4 +7,6 @@ Prototipo de diseño con **datos ficticios**. **Los pagos son simulados: no se c
 - Fotos: las originales de Ada y Oker, autorizadas por Javi para las demos públicas (7-12-2026); el resto son fotos provisionales del prototipo, cuyo uso en la demo pública decidió Javi el 7-12-2026.
 - Solo contiene la versión compilada (`index.html`, con `noindex` para buscadores). El código está en un repositorio privado.
 
-Versión: rama `iteracion/ux-2026-12-08`, commit `e636d5d` (iteración UX del 8-12-2026: varios animales, Descubrir · Mi espacio · Avisos, tarjeta única, compartir). Versión anterior: `restauracion/identidad-2026-12-07` (`64e124f`).
+Versión: rama `iteracion/ux2-2026-12-09`, commit `5cbe94d` (iteración UX2 del 9-12-2026: entrada y bienvenida nuevas, tutorial, «Cómo funciona», 1 a 1, Mi espacio con «Todos», circuito de tres piezas —ficha, tarjeta de homenaje y resultado con o sin foto— y accesos de demostración para protectoras e investigación). Versión anterior: `iteracion/ux-2026-12-08` (`e636d5d`).
+
+Accesos de demostración (perfiles simulados): https://javiazkona.github.io/hari-demo/#accesos
