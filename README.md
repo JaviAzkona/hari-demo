@@ -3,6 +3,7 @@
 Prototipo de diseño con **datos ficticios**. **Los pagos son simulados: no se cobra nada** y no se piden ni se guardan datos de tarjeta. No se envían correos ni se recogen respuestas.
 
 - Abrir: https://javiazkona.github.io/hari-demo/
+- Iteración UX3 (12-12-2026), vista para revisión sin sustituir la portada: https://javiazkona.github.io/hari-demo/ux3/ (versión pública de `hari-prototipo-v2` · `iteracion/ux3-2026-12-12` · `a44f801`).
 - Las protectoras, los animales y las necesidades son inventados.
 - Fotos: las originales de Ada y Oker, autorizadas por Javi para las demos públicas (7-12-2026); el resto son fotos provisionales del prototipo, cuyo uso en la demo pública decidió Javi el 7-12-2026.
 - Solo contiene la versión compilada (`index.html`, con `noindex` para buscadores). El código está en un repositorio privado.
